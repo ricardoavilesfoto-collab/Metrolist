@@ -469,6 +469,7 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.media3.datasource)
     implementation(libs.media3.ui)
+    implementation(libs.media3.transformer) // Metrolist Plus: guardar canciones como .m4a
 
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)

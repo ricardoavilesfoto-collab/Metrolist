@@ -58,6 +58,7 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import com.metrolist.android.plus.rememberPlusSaveAudioAction
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -95,6 +96,7 @@ fun SongMenu(
     val database: MusicDatabase = koinInject()
     val playerConnection: PlayerConnection = koinInject()
     val downloadAction = rememberMediaDownloadAction(song, onDismiss, onDownload)
+    val plusSaveAudioAction = rememberPlusSaveAudioAction(song, downloadAction.isDownloaded, onDismiss) // Metrolist Plus
     val speedDialToggle = rememberSpeedDialToggle(song)
     val addToPlaylist = LocalPlaylistAdder.current
     val listenTogetherManager = LocalListenTogetherManager.current
@@ -204,6 +206,7 @@ fun SongMenu(
             trailingPrimaryActions = trailingPrimaryActions,
             additionalActions =
                 listOfNotNull(
+                    plusSaveAudioAction, // Metrolist Plus
                     onRefetch?.let {
                         PlayerMenuAction(
                             MetrolistIcons.Outlined.Refresh,

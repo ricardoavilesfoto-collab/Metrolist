@@ -38,6 +38,7 @@ import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.plus.PlusFolderMenu
 import com.metrolist.shared.plus.PlusLibrary
+import com.metrolist.shared.plus.PlusSharedDownloads
 import com.metrolist.shared.plus.rememberPlusOrganizeActions
 import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
@@ -274,7 +275,15 @@ internal fun MobileItemMenu(
                         onDownloadPlaylist(item.id)
                     } else {
                         val songs = resolveSongs().filterNot(SongItem::isLocal)
-                        if (playlistIsDownloaded) onRemovePlaylistDownloads(item.id, songs.map(SongItem::id)) else onDownloadSongs(songs)
+                        if (playlistIsDownloaded) {
+                            // Metrolist Plus: no borra las canciones de otras playlists descargadas.
+                            onRemovePlaylistDownloads(
+                                item.id,
+                                PlusSharedDownloads.withoutShared(database, item.id, songs.map(SongItem::id)).toList(),
+                            )
+                        } else {
+                            onDownloadSongs(songs)
+                        }
                     }
                 }
             }

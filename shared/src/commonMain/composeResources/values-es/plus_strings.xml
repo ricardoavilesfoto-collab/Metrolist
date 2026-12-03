@@ -32,4 +32,9 @@
     <string name="plus_folders">Carpetas</string>
     <string name="plus_all_playlists">Todas las playlists</string>
     <string name="plus_search_playlists">Buscar playlists</string>
+    <string name="plus_save_audio">Guardar como archivo .m4a</string>
+    <string name="plus_save_audio_desc">En Música/Metrolist, para editores de video y otras apps</string>
+    <string name="plus_save_audio_started">Guardando "%1$s"…</string>
+    <string name="plus_save_audio_done">Guardado en Música/Metrolist: %1$s</string>
+    <string name="plus_save_audio_error">No se pudo guardar el archivo</string>
 </resources>

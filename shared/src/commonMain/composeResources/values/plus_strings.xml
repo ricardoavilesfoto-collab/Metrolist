@@ -31,4 +31,9 @@
     <string name="plus_folders">Folders</string>
     <string name="plus_all_playlists">All playlists</string>
     <string name="plus_search_playlists">Search playlists</string>
+    <string name="plus_save_audio">Save as .m4a file</string>
+    <string name="plus_save_audio_desc">To Music/Metrolist, for video editors and other apps</string>
+    <string name="plus_save_audio_started">Saving "%1$s"…</string>
+    <string name="plus_save_audio_done">Saved to Music/Metrolist: %1$s</string>
+    <string name="plus_save_audio_error">Could not save the file</string>
 </resources>

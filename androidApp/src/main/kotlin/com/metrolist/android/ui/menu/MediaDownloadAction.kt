@@ -36,6 +36,7 @@ import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
+import com.metrolist.shared.plus.PlusSharedDownloads
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupContent
@@ -137,7 +138,12 @@ internal fun rememberMediaDownloadAction(
                             pendingRemovalIds =
                                 when {
                                     item is PlaylistItem && !item.id.startsWith("auto:") -> {
-                                        database.dao().playlistDownloadIds(item.id.removePrefix("VL")).toSet()
+                                        // Metrolist Plus: no borra las canciones de otras playlists descargadas.
+                                        PlusSharedDownloads.withoutShared(
+                                            database,
+                                            item.id,
+                                            database.dao().playlistDownloadIds(item.id.removePrefix("VL")),
+                                        )
                                     }
 
                                     item is AlbumItem -> {
