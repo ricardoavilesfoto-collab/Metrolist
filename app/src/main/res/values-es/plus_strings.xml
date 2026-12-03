@@ -170,4 +170,28 @@
         <item quantity="one">Guardada en %1$d playlist</item>
         <item quantity="other">Guardada en %1$d playlists</item>
     </plurals>
+
+    <!-- Metrolist Plus: sincronizar con YouTube Music -->
+    <string name="plus_sync_all_title">Sincronizar todo con YouTube Music</string>
+    <string name="plus_sync_all_description">Sube las playlists que solo están en el teléfono, completa las playlists a medias y manda los Me gusta que faltan</string>
+    <string name="plus_sync_step_upload">Subiendo playlists del teléfono: %1$d de %2$d</string>
+    <string name="plus_sync_step_complete">Completando playlists sincronizadas: %1$d de %2$d</string>
+    <string name="plus_sync_step_likes">Mandando Me gusta: %1$d de %2$d</string>
+    <string name="plus_sync_report">Listo: %1$d playlists subidas, %2$d canciones y %3$d Me gusta enviados.</string>
+    <plurals name="plus_sync_failed">
+        <item quantity="one">%1$d elemento no se pudo enviar; toca de nuevo para reintentar.</item>
+        <item quantity="many">%1$d elementos no se pudieron enviar; toca de nuevo para reintentar.</item>
+        <item quantity="other">%1$d elementos no se pudieron enviar; toca de nuevo para reintentar.</item>
+    </plurals>
+    <string name="plus_sync_error">YouTube Music no respondió; toca de nuevo para continuar.</string>
+    <string name="plus_upload_to_youtube">Subir a YouTube Music</string>
+    <string name="plus_uploading">Subiendo…</string>
+    <string name="plus_upload_started">Subiendo «%1$s» a YouTube Music</string>
+    <string name="plus_upload_done">«%1$s» ya está en YouTube Music</string>
+    <plurals name="plus_upload_partial">
+        <item quantity="one">«%1$s» se subió, pero falta %2$d canción. Se reintentará sola.</item>
+        <item quantity="many">«%1$s» se subió, pero faltan %2$d canciones. Se reintentarán solas.</item>
+        <item quantity="other">«%1$s» se subió, pero faltan %2$d canciones. Se reintentarán solas.</item>
+    </plurals>
+    <string name="plus_upload_failed">No se pudo subir «%1$s». Revisa tu conexión e inténtalo de nuevo.</string>
 </resources>

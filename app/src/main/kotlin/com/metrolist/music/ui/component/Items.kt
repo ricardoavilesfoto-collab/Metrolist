@@ -120,6 +120,7 @@ import com.metrolist.music.db.entities.Song
 import com.metrolist.music.extensions.toMediaItem
 import com.metrolist.music.models.MediaMetadata
 import com.metrolist.music.playback.queues.LocalAlbumRadio
+import com.metrolist.music.plus.sync.plusKeptDownloadBadge // Metrolist Plus
 import com.metrolist.music.ui.utils.resize
 import com.metrolist.music.utils.joinByBullet
 import com.metrolist.music.utils.joinToArtistString
@@ -910,7 +911,7 @@ fun PlaylistListItem(
             )
         }
 
-        Icon.Download(downloadState)
+        if (!plusKeptDownloadBadge(playlist.id)) Icon.Download(downloadState) // Metrolist Plus
     },
     trailingContent: @Composable RowScope.() -> Unit = {}
 ) = ListItem(
@@ -991,7 +992,7 @@ fun PlaylistGridItem(
             )
         }
 
-        Icon.Download(downloadState)
+        if (!plusKeptDownloadBadge(playlist.id)) Icon.Download(downloadState) // Metrolist Plus
     },
     fillMaxWidth: Boolean = false,
 ) = GridItem(

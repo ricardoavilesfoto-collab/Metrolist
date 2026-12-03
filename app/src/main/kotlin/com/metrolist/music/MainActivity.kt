@@ -179,6 +179,7 @@ import com.metrolist.music.playback.MusicService
 import com.metrolist.music.playback.MusicService.MusicBinder
 import com.metrolist.music.playback.PlayerConnection
 import com.metrolist.music.playback.queues.YouTubeQueue
+import com.metrolist.music.plus.sync.PlusBackground // Metrolist Plus
 import com.metrolist.music.ui.component.AccountSettingsDialog
 import com.metrolist.music.ui.component.AppNavigationBar
 import com.metrolist.music.ui.component.AppNavigationRail
@@ -398,6 +399,9 @@ class MainActivity : FragmentActivity() {
 
         // Initialize Listen Together manager
         listenTogetherManager.initialize()
+
+        // Metrolist Plus: playlists que se mantienen descargadas y envíos pendientes a YouTube Music
+        PlusBackground.start(this, lifecycleScope, database, downloadUtil)
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             val locale =

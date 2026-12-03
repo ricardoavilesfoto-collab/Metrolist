@@ -93,6 +93,7 @@ fun CoroutineScope.removePlaylistDownloadsKeepingShared(
     songIds: Collection<String>,
     playlistId: String?,
 ) {
+    playlistId?.let { PlusKeptDownloads.forget(context, it) }
     launch {
         val plan = planPlaylistDownloadRemoval(database, downloads, songIds, playlistId)
         removeDownloads(context, plan.toRemove)

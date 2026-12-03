@@ -56,6 +56,7 @@ import com.metrolist.music.R
 import com.metrolist.music.constants.ListThumbnailSize
 import com.metrolist.music.constants.ThumbnailCornerRadius
 import com.metrolist.music.db.entities.Playlist
+import com.metrolist.music.plus.sync.plusUploadPlaylistAction
 import com.metrolist.music.ui.component.GridItem
 import com.metrolist.music.ui.component.ListDialog
 import com.metrolist.music.ui.component.ListItem
@@ -278,6 +279,7 @@ fun PlusPlaylistQuickActions(
                     ),
                 )
             }
+            plusUploadPlaylistAction(playlist, onDismiss)?.let(::add)
             if (downloadedIds.isNotEmpty()) {
                 add(
                     NewAction(
@@ -545,6 +547,7 @@ fun PlusLibraryDialogs(
                     enabled = plan?.toRemove?.isNotEmpty() == true,
                     onClick = {
                         state.removeDownloads = null
+                        PlusKeptDownloads.forget(context, request.playlistId)
                         plan?.let { removeDownloads(context, it.toRemove) }
                     },
                 ) {

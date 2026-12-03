@@ -121,6 +121,7 @@ import com.metrolist.music.db.entities.PlaylistSongMap
 import com.metrolist.music.extensions.move
 import com.metrolist.music.extensions.toMediaItem
 import com.metrolist.music.playback.ExoDownloadService
+import com.metrolist.music.plus.library.PlusKeptDownloads // Metrolist Plus
 import com.metrolist.music.plus.library.removePlaylistDownloadsKeepingShared
 import com.metrolist.music.playback.queues.ListQueue
 import com.metrolist.music.plus.queue.PlusMixShuffleButton // Metrolist Plus
@@ -1407,6 +1408,7 @@ fun LocalPlaylistHeader(
                                     }
 
                                     Download.STATE_DOWNLOADING -> {
+                                        PlusKeptDownloads.forget(context, playlist.id) // Metrolist Plus
                                         songs.forEach { song ->
                                             DownloadService.sendRemoveDownload(
                                                 context,
@@ -1418,6 +1420,7 @@ fun LocalPlaylistHeader(
                                     }
 
                                     else -> {
+                                        PlusKeptDownloads.keep(context, playlist.id) // Metrolist Plus
                                         songs.forEach { song ->
                                             downloadUtil.download(song.song)
                                         }

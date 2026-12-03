@@ -15,6 +15,46 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — Sincronización confiable con YouTube Music y playlists que se mantienen descargadas
+- Qué:
+  - **Playlists a medias**: el original deja como "pendiente" (fila de `playlist_song_map` con `setVideoId` nulo) toda
+    canción cuyo envío a YouTube falló, la conserva en el teléfono en cada sincronización y nunca la vuelve a mandar.
+    Ahora, al abrir la app (máximo cada 6 horas, 30 s después de arrancar) se completan en YouTube las playlists
+    sincronizadas con canciones pendientes: se lee la playlist de YouTube, se mandan las que faltan (3 intentos) y se
+    guardan sus `setVideoId`. Solo revisa playlists con pendientes, así que normalmente no hace peticiones.
+  - **"Me gusta" que no llegaban**: cada "Me gusta"/"Ya no me gusta" se anota antes de enviarse (SharedPreferences
+    `plus_pending_likes`) y se borra cuando YouTube lo confirma; lo pendiente se reintenta al abrir la app.
+  - **"Subir a YouTube Music"** en el menú rápido de las playlists de la Biblioteca que solo existen en el teléfono:
+    crea la playlist en la cuenta, le pone el `browseId` de inmediato (si algo se corta, el siguiente intento termina
+    la misma) y manda todas las canciones. Avisa si alguna faltó.
+  - **Ajustes → Cuenta → "Sincronizar todo con YouTube Music"**: sube todas las playlists del teléfono, completa todas
+    las playlists a medias y manda los "Me gusta" locales que no están en YouTube. El texto del botón muestra el avance
+    y el resultado. Pensado para dejar todo en YouTube Music antes de pasar a Metrolist Plus 14.
+  - Las playlists nuevas se crean sincronizadas con YouTube Music por defecto cuando hay sesión.
+  - **Playlists descargadas** (como Spotify): al tocar "Descargar" en una playlist queda anotada
+    (`plus_kept_downloads`); mientras la app está abierta, toda canción nueva de esa playlist se descarga sola. En la
+    Biblioteca llevan el ícono verde de descargado (o el circulito mientras bajan canciones nuevas). Cancelar la
+    descarga o "Eliminar descargas" la quita de la lista. La primera vez se anotan solas las playlists de la
+    Biblioteca que ya estaban descargadas al 90 % o más.
+- Por qué: Ricardo veía en YouTube Music playlists incompletas o ausentes y quería que todo quede en su cuenta antes de
+  migrar a Plus 14; y que sus playlists descargadas se distingan y se mantengan al día.
+- Archivos propios: `plus/sync/PlusYouTubeSync.kt`, `plus/sync/PlusPendingLikes.kt`, `plus/sync/PlusBackground.kt`,
+  `plus/sync/PlusSyncUi.kt`, `plus/library/KeptDownloads.kt`; textos `plus_sync_*`, `plus_upload_*`, `plus_uploading`.
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `MainActivity.kt`: `PlusBackground.start(...)` después de `listenTogetherManager.initialize()`.
+  - `utils/SyncUtils.kt`: `likeSong` anota el pendiente; `executeLikeSong` lo confirma en `onSuccess`.
+  - `ui/component/Items.kt` (`PlaylistListItem` y `PlaylistGridItem`): `if (!plusKeptDownloadBadge(playlist.id))`
+    antes de `Icon.Download(downloadState)`.
+  - `ui/screens/playlist/LocalPlaylistScreen.kt` y `ui/menu/PlaylistMenu.kt`: `PlusKeptDownloads.keep/forget` en
+    descargar y cancelar descarga.
+  - `ui/screens/settings/AccountSettings.kt`: `add(plusSyncAllAccountItem())`.
+  - `ui/component/CreatePlaylistDialog.kt`: `LaunchedEffect` que enciende "Sincronizar" si hay sesión.
+  - Propios ya existentes: `PlaylistDownloadRemoval.kt` y `LibraryOrganizationUi.kt` (olvidar playlist al eliminar
+    descargas; acción "Subir a YouTube Music").
+- Notas para sincronizar: depende de `preservedLocalSongs` y `setVideoIdUpdatesForAddedSongs` de `SyncUtils.kt` y del
+  significado de `setVideoId` nulo = adición local pendiente. Si el original cambia eso, revisar `PlusYouTubeSync`.
+  Limitación: una canción con `setVideoId` nulo que se borró desde la web de YouTube se vuelve a agregar.
+
 ## 2026-10-20 — Arreglo: canción "random" en "Siguiente en la cola"
 - Qué: la canción que aparecía sola en "Siguiente en la cola" al usar Aleatorio Plus venía de "Contenido similar" (automix).
   - Cuando la última canción de la cola empieza, `Player.kt` agrega sola la primera de "Contenido similar". Lo hacía con `addToQueue`, que en este fork marca la canción como agregada por el usuario. Por eso salía en "Siguiente en la cola" y se arrastraba a la siguiente playlist.

@@ -55,6 +55,7 @@ import com.metrolist.music.db.entities.Song
 import com.metrolist.music.db.entities.SpeedDialItem
 import com.metrolist.music.extensions.toMediaItem
 import com.metrolist.music.playback.ExoDownloadService
+import com.metrolist.music.plus.library.PlusKeptDownloads // Metrolist Plus
 import com.metrolist.music.plus.library.removePlaylistDownloadsKeepingShared
 import com.metrolist.music.playback.queues.ListQueue
 import com.metrolist.music.playback.queues.YouTubeQueue
@@ -575,6 +576,7 @@ fun PlaylistMenu(
                                                 )
                                             },
                                             onClick = {
+                                                PlusKeptDownloads.keep(context, playlist.id) // Metrolist Plus
                                                 songs.forEach { downloadUtil.download(it) }
                                             },
                                         )

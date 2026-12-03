@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import com.metrolist.music.plus.sync.plusSyncAllAccountItem // Metrolist Plus
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import com.metrolist.music.utils.reportException
@@ -398,6 +399,7 @@ fun AccountSettings(
                         navController.navigate(PlusTransferRoute)
                     }
                 )
+                add(plusSyncAllAccountItem()) // Metrolist Plus
                 add(
                     Material3SettingsItem(
                         title = { Text(stringResource(R.string.integrations)) },

@@ -170,4 +170,26 @@
         <item quantity="one">Saved to %1$d playlist</item>
         <item quantity="other">Saved to %1$d playlists</item>
     </plurals>
+
+    <!-- Metrolist Plus: sincronizar con YouTube Music -->
+    <string name="plus_sync_all_title">Sync everything with YouTube Music</string>
+    <string name="plus_sync_all_description">Uploads playlists that only exist on this phone, finishes half-synced playlists and sends missing likes</string>
+    <string name="plus_sync_step_upload">Uploading phone playlists: %1$d of %2$d</string>
+    <string name="plus_sync_step_complete">Finishing synced playlists: %1$d of %2$d</string>
+    <string name="plus_sync_step_likes">Sending likes: %1$d of %2$d</string>
+    <string name="plus_sync_report">Done: %1$d playlists uploaded, %2$d songs and %3$d likes sent.</string>
+    <plurals name="plus_sync_failed">
+        <item quantity="one">%1$d item could not be sent; tap again to retry.</item>
+        <item quantity="other">%1$d items could not be sent; tap again to retry.</item>
+    </plurals>
+    <string name="plus_sync_error">YouTube Music did not respond; tap again to continue.</string>
+    <string name="plus_upload_to_youtube">Upload to YouTube Music</string>
+    <string name="plus_uploading">Uploading…</string>
+    <string name="plus_upload_started">Uploading "%1$s" to YouTube Music</string>
+    <string name="plus_upload_done">"%1$s" is now on YouTube Music</string>
+    <plurals name="plus_upload_partial">
+        <item quantity="one">"%1$s" was uploaded, but %2$d song is still missing. It will be retried automatically.</item>
+        <item quantity="other">"%1$s" was uploaded, but %2$d songs are still missing. They will be retried automatically.</item>
+    </plurals>
+    <string name="plus_upload_failed">Could not upload "%1$s". Check your connection and try again.</string>
 </resources>

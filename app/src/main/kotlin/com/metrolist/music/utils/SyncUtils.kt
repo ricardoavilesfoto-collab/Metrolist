@@ -32,6 +32,7 @@ import com.metrolist.music.extensions.collectLatest
 import com.metrolist.music.extensions.isInternetConnected
 import com.metrolist.music.extensions.isSyncEnabled
 import com.metrolist.music.models.toMediaMetadata
+import com.metrolist.music.plus.sync.PlusPendingLikes // Metrolist Plus
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -487,6 +488,7 @@ class SyncUtils @Inject constructor(
     }
 
     fun likeSong(s: SongEntity) {
+        PlusPendingLikes.add(context, s.id, s.liked) // Metrolist Plus
         enqueue(SyncOperation.LikeSong(s))
     }
 
@@ -719,6 +721,8 @@ class SyncUtils @Inject constructor(
 
         withRetry {
             YouTube.likeVideo(s.id, s.liked)
+        }.onSuccess {
+            PlusPendingLikes.confirmed(context, s.id, s.liked) // Metrolist Plus
         }.onFailure { e ->
             Timber.e(e, "Failed to like song on YouTube: ${s.id}")
         }
