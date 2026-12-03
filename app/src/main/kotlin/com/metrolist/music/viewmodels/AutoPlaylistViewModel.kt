@@ -61,7 +61,9 @@ constructor(
             }
             .distinctUntilChanged()
             .flatMapLatest { (sortDesc, hideExplicit, hideVideoSongs) ->
-                val (sortType, descending) = sortDesc
+                val (sortType, sortDescending) = sortDesc
+                // Metrolist Plus: en "Fecha añadida", flecha hacia arriba = lo más reciente arriba.
+                val descending = if (sortType == SongSortType.CREATE_DATE) !sortDescending else sortDescending
                 when (playlist) {
                     "liked" -> database.likedSongs(sortType, descending)
                         .map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }

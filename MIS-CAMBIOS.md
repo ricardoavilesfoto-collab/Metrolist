@@ -15,6 +15,16 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — "Fecha añadida": flecha hacia arriba = lo más reciente arriba
+- Qué: en playlists y listas automáticas (Me gusta, Descargadas, Subidas), al ordenar por "Fecha añadida" la flecha
+  hacia arriba pone lo último que agregaste hasta arriba y la flecha hacia abajo lo pone hasta abajo. Antes era al
+  revés y una canción recién agregada aparecía al final con la flecha hacia arriba.
+- Por qué: Ricardo quiere ver primero lo que acaba de agregar con la flecha hacia arriba.
+- Archivos del original modificados (marcados `// Metrolist Plus`): `viewmodels/LocalPlaylistViewModel.kt` (invierte
+  `sortDescending` solo con `CREATE_DATE`) y `viewmodels/AutoPlaylistViewModel.kt` (igual, antes de consultar la base).
+- Nota: quien tenía "Me gusta" con la flecha hacia abajo (lo más nuevo arriba) ahora lo verá al revés; se toca la
+  flecha una vez.
+
 ## 2026-12-03 — Sincronización confiable con YouTube Music y playlists que se mantienen descargadas
 - Qué:
   - **Playlists a medias**: el original deja como "pendiente" (fila de `playlist_song_map` con `setVideoId` nulo) toda

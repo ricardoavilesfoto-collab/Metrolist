@@ -88,7 +88,10 @@ constructor(
                 }
 
                 PlaylistSongSortType.PLAY_TIME -> filteredSongs.sortedBy { it.song.song.totalPlayTime }
-            }.reversed(sortDescending && sortType != PlaylistSongSortType.CUSTOM)
+            }.reversed(
+                // Metrolist Plus: en "Fecha añadida", flecha hacia arriba = lo más reciente arriba.
+                if (sortType == PlaylistSongSortType.CREATE_DATE) !sortDescending else sortDescending && sortType != PlaylistSongSortType.CUSTOM,
+            )
         }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     init {
