@@ -53,7 +53,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.IconButton
 import com.metrolist.android.LocalMiniPlayerBottomInset
-import com.metrolist.android.R
+import com.metrolist.android.R as PlusR
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.toSongItem
@@ -183,10 +183,10 @@ fun PlusHistoryListScreen(
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
     TopAppBar(
-        title = { Text(stringResource(R.string.plus_stats_full_history)) },
+        title = { Text(stringResource(PlusR.string.plus_stats_full_history)) },
         navigationIcon = {
             IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.plus_ic_arrow_back), contentDescription = null)
+                Icon(painterResource(PlusR.drawable.plus_ic_arrow_back), contentDescription = null)
             }
         },
     )
@@ -204,9 +204,9 @@ fun PlusHistoryListScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     listOf(
-                        null to R.string.plus_stats_source_all,
-                        SOURCE_SPOTIFY to R.string.plus_stats_source_spotify,
-                        SOURCE_METROLIST to R.string.plus_stats_source_metrolist,
+                        null to PlusR.string.plus_stats_source_all,
+                        SOURCE_SPOTIFY to PlusR.string.plus_stats_source_spotify,
+                        SOURCE_METROLIST to PlusR.string.plus_stats_source_metrolist,
                     ).forEach { (value, label) ->
                         FilterChip(
                             selected = source == value,
@@ -273,7 +273,7 @@ fun PlusHistoryListScreen(
                             )
                             Text(
                                 stringResource(
-                                    if (row.source == SOURCE_SPOTIFY) R.string.plus_stats_source_spotify else R.string.plus_stats_source_metrolist,
+                                    if (row.source == SOURCE_SPOTIFY) PlusR.string.plus_stats_source_spotify else PlusR.string.plus_stats_source_metrolist,
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

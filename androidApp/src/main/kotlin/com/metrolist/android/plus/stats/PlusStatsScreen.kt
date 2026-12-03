@@ -66,7 +66,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.metrolist.android.LocalMiniPlayerBottomInset
-import com.metrolist.android.R
+import com.metrolist.android.R as PlusR
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.shared.db.MusicDatabase
@@ -99,11 +99,11 @@ fun playHistoryTrack(
     resolve: suspend (Long) -> SongItem?,
 ) {
     if (playerConnection == null) return
-    if (!alreadyMatched) Toast.makeText(context, R.string.plus_stats_searching, Toast.LENGTH_SHORT).show()
+    if (!alreadyMatched) Toast.makeText(context, PlusR.string.plus_stats_searching, Toast.LENGTH_SHORT).show()
     scope.launch {
         val resolved = resolve(trackId)
         if (resolved == null) {
-            Toast.makeText(context, R.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, PlusR.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
             return@launch
         }
         playerConnection.startRadio(resolved)
@@ -146,7 +146,7 @@ fun PlusStatsScreen(
                 val ok = viewModel.export(uri)
                 Toast.makeText(
                     context,
-                    if (ok) R.string.plus_stats_export_done else R.string.plus_stats_export_failed,
+                    if (ok) PlusR.string.plus_stats_export_done else PlusR.string.plus_stats_export_failed,
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -155,10 +155,10 @@ fun PlusStatsScreen(
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
     TopAppBar(
-        title = { Text(stringResource(R.string.plus_stats_title)) },
+        title = { Text(stringResource(PlusR.string.plus_stats_title)) },
         navigationIcon = {
             IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.plus_ic_arrow_back), contentDescription = null)
+                Icon(painterResource(PlusR.drawable.plus_ic_arrow_back), contentDescription = null)
             }
         },
         actions = { StatsMenu(hasSpotify, openPicker, { exporter.launch("historial_metrolist_plus.db") }, onOpenClassic) { confirmClear = true } },
@@ -181,14 +181,14 @@ fun PlusStatsScreen(
 
         if (!hasSpotify && !loading) {
             item(key = "import") {
-                StatsCard(stringResource(R.string.plus_stats_import)) {
+                StatsCard(stringResource(PlusR.string.plus_stats_import)) {
                     Text(
-                        stringResource(R.string.plus_stats_import_intro),
+                        stringResource(PlusR.string.plus_stats_import_intro),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Button(onClick = openPicker, modifier = Modifier.align(Alignment.End)) {
-                        Text(stringResource(R.string.plus_stats_import))
+                        Text(stringResource(PlusR.string.plus_stats_import))
                     }
                 }
             }
@@ -204,7 +204,7 @@ fun PlusStatsScreen(
         if (stats != null && stats.summary.totalMs == 0L && !loading) {
             item(key = "empty") {
                 Text(
-                    stringResource(R.string.plus_stats_empty),
+                    stringResource(PlusR.string.plus_stats_empty),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(16.dp),
                 )
@@ -215,10 +215,10 @@ fun PlusStatsScreen(
             item(key = "summary") { SummaryCard(stats.summary, period) }
 
             item(key = "bars") {
-                StatsCard(stringResource(R.string.plus_stats_time_listened)) {
+                StatsCard(stringResource(PlusR.string.plus_stats_time_listened)) {
                     BarChart(stats.bars, onOpen = { bar -> bar.drillTo?.let { viewModel.period.value = it } })
                     if (stats.bars.any { it.drillTo != null }) {
-                        Hint(stringResource(R.string.plus_stats_bars_hint))
+                        Hint(stringResource(PlusR.string.plus_stats_bars_hint))
                     }
                 }
             }
@@ -226,7 +226,7 @@ fun PlusStatsScreen(
             item(key = "heatmap") { WhenCard(stats.heatmap) }
 
             item(key = "tops") {
-                StatsCard(stringResource(R.string.plus_stats_tops)) {
+                StatsCard(stringResource(PlusR.string.plus_stats_tops)) {
                     Row(
                         Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -239,9 +239,9 @@ fun PlusStatsScreen(
                                     Text(
                                         stringResource(
                                             when (tab) {
-                                                TopTab.ARTISTS -> R.string.plus_stats_artists
-                                                TopTab.SONGS -> R.string.plus_stats_songs
-                                                TopTab.ALBUMS -> R.string.plus_stats_albums
+                                                TopTab.ARTISTS -> PlusR.string.plus_stats_artists
+                                                TopTab.SONGS -> PlusR.string.plus_stats_songs
+                                                TopTab.ALBUMS -> PlusR.string.plus_stats_albums
                                             },
                                         ),
                                     )
@@ -280,7 +280,7 @@ fun PlusStatsScreen(
                     }
                     if (entries.size > 10) {
                         TextButton(onClick = { showAllTops = !showAllTops }, modifier = Modifier.align(Alignment.End)) {
-                            Text(stringResource(if (showAllTops) R.string.plus_stats_show_less else R.string.plus_stats_show_more))
+                            Text(stringResource(if (showAllTops) PlusR.string.plus_stats_show_less else PlusR.string.plus_stats_show_more))
                         }
                     }
                 }
@@ -302,11 +302,11 @@ fun PlusStatsScreen(
                         .clickable(onClick = onOpenHistory),
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.plus_ic_history), contentDescription = null)
+                        Icon(painterResource(PlusR.drawable.plus_ic_history), contentDescription = null)
                         Column(Modifier.padding(start = 16.dp).weight(1f)) {
-                            Text(stringResource(R.string.plus_stats_full_history), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(PlusR.string.plus_stats_full_history), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                stringResource(R.string.plus_stats_full_history_description),
+                                stringResource(PlusR.string.plus_stats_full_history_description),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -324,13 +324,13 @@ fun PlusStatsScreen(
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text(stringResource(R.string.plus_stats_clear)) },
-            text = { Text(stringResource(R.string.plus_stats_clear_message)) },
+            title = { Text(stringResource(PlusR.string.plus_stats_clear)) },
+            text = { Text(stringResource(PlusR.string.plus_stats_clear_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmClear = false
                     viewModel.clearSpotify()
-                }) { Text(stringResource(R.string.plus_stats_delete)) }
+                }) { Text(stringResource(PlusR.string.plus_stats_delete)) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
@@ -350,28 +350,28 @@ private fun StatsMenu(
     var menuOpen by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { menuOpen = true }) {
-            Icon(painterResource(R.drawable.plus_ic_more_vert), contentDescription = null)
+            Icon(painterResource(PlusR.drawable.plus_ic_more_vert), contentDescription = null)
         }
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.plus_stats_import)) },
-                leadingIcon = { Icon(painterResource(R.drawable.plus_ic_upload), contentDescription = null) },
+                text = { Text(stringResource(PlusR.string.plus_stats_import)) },
+                leadingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_upload), contentDescription = null) },
                 onClick = {
                     menuOpen = false
                     onImport()
                 },
             )
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.plus_stats_export)) },
-                leadingIcon = { Icon(painterResource(R.drawable.plus_ic_backup), contentDescription = null) },
+                text = { Text(stringResource(PlusR.string.plus_stats_export)) },
+                leadingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_backup), contentDescription = null) },
                 onClick = {
                     menuOpen = false
                     onExport()
                 },
             )
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.plus_stats_classic)) },
-                leadingIcon = { Icon(painterResource(R.drawable.plus_ic_stats), contentDescription = null) },
+                text = { Text(stringResource(PlusR.string.plus_stats_classic)) },
+                leadingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_stats), contentDescription = null) },
                 onClick = {
                     menuOpen = false
                     onClassic()
@@ -379,8 +379,8 @@ private fun StatsMenu(
             )
             if (hasSpotify) {
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.plus_stats_clear)) },
-                    leadingIcon = { Icon(painterResource(R.drawable.plus_ic_delete), contentDescription = null) },
+                    text = { Text(stringResource(PlusR.string.plus_stats_clear)) },
+                    leadingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_delete), contentDescription = null) },
                     onClick = {
                         menuOpen = false
                         onClear()
@@ -413,19 +413,19 @@ private fun Filters(
             FilterChip(
                 selected = period == StatsPeriod.All,
                 onClick = { onPeriod(StatsPeriod.All) },
-                label = { Text(stringResource(R.string.plus_stats_all)) },
+                label = { Text(stringResource(PlusR.string.plus_stats_all)) },
             )
             FilterChip(
                 selected = period == StatsPeriod.Last30,
                 onClick = { onPeriod(StatsPeriod.Last30) },
-                label = { Text(stringResource(R.string.plus_stats_last30)) },
+                label = { Text(stringResource(PlusR.string.plus_stats_last30)) },
             )
             Box {
                 FilterChip(
                     selected = selectedYear != null,
                     onClick = { yearMenu = true },
-                    label = { Text(selectedYear?.toString() ?: stringResource(R.string.plus_stats_year)) },
-                    trailingIcon = { Icon(painterResource(R.drawable.plus_ic_expand_more), contentDescription = null, Modifier.size(18.dp)) },
+                    label = { Text(selectedYear?.toString() ?: stringResource(PlusR.string.plus_stats_year)) },
+                    trailingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_expand_more), contentDescription = null, Modifier.size(18.dp)) },
                 )
                 DropdownMenu(expanded = yearMenu, onDismissRequest = { yearMenu = false }) {
                     years.forEach { year ->
@@ -445,9 +445,9 @@ private fun Filters(
                         selected = period is StatsPeriod.Month,
                         onClick = { monthMenu = true },
                         label = {
-                            Text((period as? StatsPeriod.Month)?.let { monthLabel(it.month) } ?: stringResource(R.string.plus_stats_month))
+                            Text((period as? StatsPeriod.Month)?.let { monthLabel(it.month) } ?: stringResource(PlusR.string.plus_stats_month))
                         },
-                        trailingIcon = { Icon(painterResource(R.drawable.plus_ic_expand_more), contentDescription = null, Modifier.size(18.dp)) },
+                        trailingIcon = { Icon(painterResource(PlusR.drawable.plus_ic_expand_more), contentDescription = null, Modifier.size(18.dp)) },
                     )
                     DropdownMenu(expanded = monthMenu, onDismissRequest = { monthMenu = false }) {
                         (1..12).forEach { month ->
@@ -466,9 +466,9 @@ private fun Filters(
         if (showSource) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
-                    null to R.string.plus_stats_source_all,
-                    SOURCE_SPOTIFY to R.string.plus_stats_source_spotify,
-                    SOURCE_METROLIST to R.string.plus_stats_source_metrolist,
+                    null to PlusR.string.plus_stats_source_all,
+                    SOURCE_SPOTIFY to PlusR.string.plus_stats_source_spotify,
+                    SOURCE_METROLIST to PlusR.string.plus_stats_source_metrolist,
                 ).forEach { (value, label) ->
                     FilterChip(
                         selected = source == value,
@@ -541,15 +541,15 @@ private fun SummaryCard(summary: StatsSummary, period: StatsPeriod) {
         1L
     }
     val hours = summary.totalMs / 3_600_000
-    StatsCard(stringResource(R.string.plus_stats_summary)) {
+    StatsCard(stringResource(PlusR.string.plus_stats_summary)) {
         TileGrid(
             listOf<@Composable (Modifier) -> Unit>(
-                { m -> Tile("%,d".format(hours), stringResource(R.string.plus_stats_hours), m) },
-                { m -> Tile("%,d".format(hours / 24), stringResource(R.string.plus_stats_days), m) },
-                { m -> Tile("%,d".format(summary.plays), stringResource(R.string.plus_stats_plays), m) },
-                { m -> Tile("%,d".format(summary.tracks), stringResource(R.string.plus_stats_songs), m) },
-                { m -> Tile("%,d".format(summary.artists), stringResource(R.string.plus_stats_artists), m) },
-                { m -> Tile(formatListening(summary.totalMs / days), stringResource(R.string.plus_stats_daily_average), m) },
+                { m -> Tile("%,d".format(hours), stringResource(PlusR.string.plus_stats_hours), m) },
+                { m -> Tile("%,d".format(hours / 24), stringResource(PlusR.string.plus_stats_days), m) },
+                { m -> Tile("%,d".format(summary.plays), stringResource(PlusR.string.plus_stats_plays), m) },
+                { m -> Tile("%,d".format(summary.tracks), stringResource(PlusR.string.plus_stats_songs), m) },
+                { m -> Tile("%,d".format(summary.artists), stringResource(PlusR.string.plus_stats_artists), m) },
+                { m -> Tile(formatListening(summary.totalMs / days), stringResource(PlusR.string.plus_stats_daily_average), m) },
             ),
         )
     }
@@ -563,11 +563,11 @@ private fun WhenCard(grid: Array<LongArray>) {
     }
     val favoriteHour = (0 until 24).maxByOrNull { hour -> grid.sumOf { it[hour] } } ?: 0
     val favoriteDay = (0 until 7).maxByOrNull { day -> grid[day].sum() } ?: 0
-    StatsCard(stringResource(R.string.plus_stats_when)) {
+    StatsCard(stringResource(PlusR.string.plus_stats_when)) {
         HeatmapGrid(grid, dayLabels)
         Text(
             stringResource(
-                R.string.plus_stats_favorite_hour,
+                PlusR.string.plus_stats_favorite_hour,
                 "%02d:00".format(favoriteHour),
                 DayOfWeek.of(favoriteDay + 1).getDisplayName(JavaTextStyle.FULL, locale),
             ),
@@ -604,7 +604,7 @@ private fun TopRow(rank: Int, entry: TopEntry, shape: Shape, fraction: Float, on
         }
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Text(entry.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            val detail = stringResource(R.string.plus_stats_entry_detail, "%,d".format(entry.plays), formatListening(entry.ms))
+            val detail = stringResource(PlusR.string.plus_stats_entry_detail, "%,d".format(entry.plays), formatListening(entry.ms))
             Text(
                 listOfNotNull(entry.subtitle, detail).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
@@ -619,8 +619,8 @@ private fun TopRow(rank: Int, entry: TopEntry, shape: Shape, fraction: Float, on
 
 @Composable
 private fun EvolutionCard(evolution: EvolutionData) {
-    StatsCard(stringResource(R.string.plus_stats_evolution)) {
-        Text(stringResource(R.string.plus_stats_top_per_year), style = MaterialTheme.typography.titleSmall)
+    StatsCard(stringResource(PlusR.string.plus_stats_evolution)) {
+        Text(stringResource(PlusR.string.plus_stats_top_per_year), style = MaterialTheme.typography.titleSmall)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             evolution.topByYear.asReversed().forEach { row ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -642,11 +642,11 @@ private fun EvolutionCard(evolution: EvolutionData) {
             }
         }
         if (evolution.years.size >= 2 && evolution.series.isNotEmpty()) {
-            Text(stringResource(R.string.plus_stats_top5_years), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(PlusR.string.plus_stats_top5_years), style = MaterialTheme.typography.titleSmall)
             LineChart(evolution.series, evolution.years.map { "'" + (it % 100).toString().padStart(2, '0') })
         }
         if (evolution.discovered.isNotEmpty()) {
-            Text(stringResource(R.string.plus_stats_discovered), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(PlusR.string.plus_stats_discovered), style = MaterialTheme.typography.titleSmall)
             BarChart(
                 bars = evolution.discovered.toSortedMap().map { (year, count) -> ChartBar(year.toString(), count, null) },
                 onOpen = {},
@@ -659,39 +659,39 @@ private fun EvolutionCard(evolution: EvolutionData) {
 @Composable
 private fun HabitsCard(habits: Habits, source: Int?) {
     val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
-    StatsCard(stringResource(R.string.plus_stats_habits)) {
+    StatsCard(stringResource(PlusR.string.plus_stats_habits)) {
         val tiles = buildList<@Composable (Modifier) -> Unit> {
             habits.skipRate?.let { rate ->
-                add({ m -> Tile("%.0f%%".format(rate * 100), stringResource(R.string.plus_stats_skipped), m) })
+                add({ m -> Tile("%.0f%%".format(rate * 100), stringResource(PlusR.string.plus_stats_skipped), m) })
             }
             habits.shuffleRate?.let { rate ->
-                add({ m -> Tile("%.0f%%".format(rate * 100), stringResource(R.string.plus_stats_shuffle), m) })
+                add({ m -> Tile("%.0f%%".format(rate * 100), stringResource(PlusR.string.plus_stats_shuffle), m) })
             }
             add({ m ->
                 Tile(
-                    stringResource(R.string.plus_stats_n_days, habits.longestStreak),
-                    stringResource(R.string.plus_stats_longest_streak),
+                    stringResource(PlusR.string.plus_stats_n_days, habits.longestStreak),
+                    stringResource(PlusR.string.plus_stats_longest_streak),
                     m,
-                    habits.streakStart?.let { stringResource(R.string.plus_stats_since, storedMillisToDate(it).toLocalDate().format(dateFormat)) },
+                    habits.streakStart?.let { stringResource(PlusR.string.plus_stats_since, storedMillisToDate(it).toLocalDate().format(dateFormat)) },
                 )
             })
             add({ m ->
-                Tile(stringResource(R.string.plus_stats_n_days, habits.currentStreak), stringResource(R.string.plus_stats_current_streak), m)
+                Tile(stringResource(PlusR.string.plus_stats_n_days, habits.currentStreak), stringResource(PlusR.string.plus_stats_current_streak), m)
             })
         }
         TileGrid(tiles)
         if (habits.skipRate != null && source == null) {
             Hint(
                 habits.loggingSince?.let {
-                    stringResource(R.string.plus_stats_habits_note_logging, storedMillisToDate(it).toLocalDate().format(dateFormat))
-                } ?: stringResource(R.string.plus_stats_habits_note),
+                    stringResource(PlusR.string.plus_stats_habits_note_logging, storedMillisToDate(it).toLocalDate().format(dateFormat))
+                } ?: stringResource(PlusR.string.plus_stats_habits_note),
             )
         }
         if (habits.outputs.isNotEmpty()) {
-            Text(stringResource(R.string.plus_stats_outputs), style = MaterialTheme.typography.titleSmall)
-            val phone = stringResource(R.string.plus_stats_output_phone)
-            val headphones = stringResource(R.string.plus_stats_output_headphones)
-            val bluetooth = stringResource(R.string.plus_stats_output_bluetooth)
+            Text(stringResource(PlusR.string.plus_stats_outputs), style = MaterialTheme.typography.titleSmall)
+            val phone = stringResource(PlusR.string.plus_stats_output_phone)
+            val headphones = stringResource(PlusR.string.plus_stats_output_headphones)
+            val bluetooth = stringResource(PlusR.string.plus_stats_output_bluetooth)
             HorizontalBars(
                 items = habits.outputs.map { (output, ms) ->
                     when (output) {
@@ -705,9 +705,9 @@ private fun HabitsCard(habits: Habits, source: Int?) {
             )
         }
         if (habits.platforms.isNotEmpty()) {
-            Text(stringResource(R.string.plus_stats_platforms), style = MaterialTheme.typography.titleSmall)
-            val other = stringResource(R.string.plus_stats_platform_other)
-            val speakers = stringResource(R.string.plus_stats_platform_speakers)
+            Text(stringResource(PlusR.string.plus_stats_platforms), style = MaterialTheme.typography.titleSmall)
+            val other = stringResource(PlusR.string.plus_stats_platform_other)
+            val speakers = stringResource(PlusR.string.plus_stats_platform_speakers)
             HorizontalBars(
                 items = habits.platforms.map { (platform, ms) ->
                     when (platform) {
@@ -733,16 +733,16 @@ private fun ImportDialog(state: ImportState?, onDismiss: () -> Unit) {
         null -> Unit
         is ImportState.Running -> AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.plus_stats_importing)) },
+            title = { Text(stringResource(PlusR.string.plus_stats_importing)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         stringResource(
                             when (state.step) {
-                                PlusHistoryStore.STEP_COPY -> R.string.plus_stats_step_copy
-                                PlusHistoryStore.STEP_TIME -> R.string.plus_stats_step_time
-                                PlusHistoryStore.STEP_NAMES -> R.string.plus_stats_step_names
-                                else -> R.string.plus_stats_step_index
+                                PlusHistoryStore.STEP_COPY -> PlusR.string.plus_stats_step_copy
+                                PlusHistoryStore.STEP_TIME -> PlusR.string.plus_stats_step_time
+                                PlusHistoryStore.STEP_NAMES -> PlusR.string.plus_stats_step_names
+                                else -> PlusR.string.plus_stats_step_index
                             },
                         ),
                     )
@@ -758,11 +758,11 @@ private fun ImportDialog(state: ImportState?, onDismiss: () -> Unit) {
         )
         is ImportState.Done -> AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text(stringResource(R.string.plus_stats_import)) },
+            title = { Text(stringResource(PlusR.string.plus_stats_import)) },
             text = {
                 Text(
                     stringResource(
-                        R.string.plus_stats_import_done,
+                        PlusR.string.plus_stats_import_done,
                         "%,d".format(state.plays),
                         "%,d".format(state.tracks),
                         "%,d".format(state.hours),
@@ -773,10 +773,10 @@ private fun ImportDialog(state: ImportState?, onDismiss: () -> Unit) {
         )
         is ImportState.Failed -> AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text(stringResource(R.string.plus_stats_import_failed)) },
+            title = { Text(stringResource(PlusR.string.plus_stats_import_failed)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (state.notHistoryFile) Text(stringResource(R.string.plus_stats_import_wrong_file))
+                    if (state.notHistoryFile) Text(stringResource(PlusR.string.plus_stats_import_wrong_file))
                     state.detail?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

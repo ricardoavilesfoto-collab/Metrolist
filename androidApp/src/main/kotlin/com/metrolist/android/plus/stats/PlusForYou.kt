@@ -46,7 +46,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
-import com.metrolist.android.R
+import com.metrolist.android.R as PlusR
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.shared.db.MusicDatabase
@@ -173,7 +173,7 @@ class PlusForYouViewModel(
             if (card.kind == ForYouKind.RADIO) {
                 val seed = card.tracks.first()
                 val resolved = resolve(seed) ?: run {
-                    Toast.makeText(context, R.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, PlusR.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
                     return@launch
                 }
                 playerConnection.startRadio(resolved)
@@ -182,11 +182,11 @@ class PlusForYouViewModel(
 
             val missing = card.tracks.count { it.ytId == null }
             if (missing > 0 && card.tracks.size - missing < MIN_READY) {
-                Toast.makeText(context, R.string.plus_foryou_preparing, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, PlusR.string.plus_foryou_preparing, Toast.LENGTH_SHORT).show()
             }
             val items = withContext(Dispatchers.IO) { readyItems(card.tracks) }
             if (items.isEmpty()) {
-                Toast.makeText(context, R.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, PlusR.string.plus_stats_not_found, Toast.LENGTH_SHORT).show()
                 return@launch
             }
             playerConnection.playQueue(items, 0, title, finite = true)
@@ -256,7 +256,7 @@ fun PlusForYouRow() {
 
     Column(Modifier.fillMaxWidth()) {
         Text(
-            stringResource(R.string.plus_foryou_title),
+            stringResource(PlusR.string.plus_foryou_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
@@ -279,22 +279,22 @@ fun PlusForYouRow() {
 
 @Composable
 private fun cardTitle(card: ForYouCard): String = when (card.kind) {
-    ForYouKind.HOUR -> stringResource(R.string.plus_foryou_hour)
-    ForYouKind.REDISCOVER -> stringResource(R.string.plus_foryou_rediscover)
-    ForYouKind.RADIO -> stringResource(R.string.plus_foryou_radio, card.artist.orEmpty())
-    ForYouKind.ALL_TIME -> stringResource(R.string.plus_foryou_all_time)
-    ForYouKind.YEAR -> stringResource(R.string.plus_foryou_year, card.year.toString())
+    ForYouKind.HOUR -> stringResource(PlusR.string.plus_foryou_hour)
+    ForYouKind.REDISCOVER -> stringResource(PlusR.string.plus_foryou_rediscover)
+    ForYouKind.RADIO -> stringResource(PlusR.string.plus_foryou_radio, card.artist.orEmpty())
+    ForYouKind.ALL_TIME -> stringResource(PlusR.string.plus_foryou_all_time)
+    ForYouKind.YEAR -> stringResource(PlusR.string.plus_foryou_year, card.year.toString())
 }
 
 @Composable
 private fun cardSubtitle(card: ForYouCard): String = when (card.kind) {
     ForYouKind.HOUR -> stringResource(
-        if (card.weekend) R.string.plus_foryou_hour_weekend else R.string.plus_foryou_hour_weekday,
+        if (card.weekend) PlusR.string.plus_foryou_hour_weekend else PlusR.string.plus_foryou_hour_weekday,
     )
-    ForYouKind.REDISCOVER -> stringResource(R.string.plus_foryou_rediscover_description)
-    ForYouKind.RADIO -> stringResource(R.string.plus_foryou_radio_description)
-    ForYouKind.ALL_TIME -> stringResource(R.string.plus_foryou_all_time_description)
-    ForYouKind.YEAR -> stringResource(R.string.plus_foryou_year_description, card.year.toString())
+    ForYouKind.REDISCOVER -> stringResource(PlusR.string.plus_foryou_rediscover_description)
+    ForYouKind.RADIO -> stringResource(PlusR.string.plus_foryou_radio_description)
+    ForYouKind.ALL_TIME -> stringResource(PlusR.string.plus_foryou_all_time_description)
+    ForYouKind.YEAR -> stringResource(PlusR.string.plus_foryou_year_description, card.year.toString())
 }
 
 @Composable
@@ -352,9 +352,9 @@ private fun ForYouCardView(card: ForYouCard, title: String, subtitle: String, on
                 Icon(
                     painterResource(
                         when (card.kind) {
-                            ForYouKind.HOUR -> R.drawable.plus_ic_history
-                            ForYouKind.RADIO -> R.drawable.plus_ic_radio
-                            else -> R.drawable.plus_ic_play
+                            ForYouKind.HOUR -> PlusR.drawable.plus_ic_history
+                            ForYouKind.RADIO -> PlusR.drawable.plus_ic_radio
+                            else -> PlusR.drawable.plus_ic_play
                         },
                     ),
                     contentDescription = null,
