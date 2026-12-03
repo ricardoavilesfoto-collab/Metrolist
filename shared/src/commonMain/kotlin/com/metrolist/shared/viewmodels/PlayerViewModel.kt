@@ -2191,6 +2191,7 @@ class PlayerViewModel(
         val isSuggested: Boolean = false,
         val thumbnailAspectRatio: Float = 1f,
         val musicVideoType: String? = null,
+        val isUserQueued: Boolean = false, // Metrolist Plus: agregada por el usuario ("Siguiente en la cola")
     )
 
     private suspend fun SongItem.toQueueItemUiModel(isSuggested: Boolean): QueueItemUiModel =
@@ -2207,6 +2208,7 @@ class PlayerViewModel(
                 isSuggested = isSuggested,
                 thumbnailAspectRatio = previewAspectRatio,
                 musicVideoType = musicVideoType,
+                isUserQueued = queueSourceTitle == com.metrolist.shared.playback.QUEUE_SOURCE_ADDED_MANUALLY, // Metrolist Plus
             )
         }
 

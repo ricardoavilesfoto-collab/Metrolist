@@ -74,16 +74,20 @@ fun SwipeGestureHandler(
         label?.let(currentOnFeedback)
     }
 
+    // Metrolist Plus: como en Spotify, derecha = agregar a la cola, izquierda = reproducir a continuación.
+    val plusSwap = enableSwipeRight && !removeOnSwipeLeft
     val startBackground = MaterialTheme.colorScheme.primaryContainer
     val endBackground = MaterialTheme.colorScheme.secondaryContainer
     val startAction =
-        remember(playNext, startBackground, haptics) {
+        remember(playNext, leftAction, plusSwap, startBackground, haptics) {
             SwipeAction(
-                onSwipe = { commit(currentOnSwipeRight, playNext) },
+                onSwipe = {
+                    if (plusSwap) commit(currentOnSwipeLeft, leftAction) else commit(currentOnSwipeRight, playNext)
+                },
                 icon = {
                     Icon(
-                        MetrolistIcons.AutoMirrored.Filled.PlaylistPlay,
-                        contentDescription = playNext,
+                        if (plusSwap) MetrolistIcons.AutoMirrored.Filled.QueueMusic else MetrolistIcons.AutoMirrored.Filled.PlaylistPlay,
+                        contentDescription = if (plusSwap) leftAction else playNext,
                         modifier = Modifier.padding(16.dp),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -92,13 +96,23 @@ fun SwipeGestureHandler(
             )
         }
     val endAction =
-        remember(leftAction, removeOnSwipeLeft, endBackground, haptics) {
+        remember(leftAction, playNext, plusSwap, removeOnSwipeLeft, endBackground, haptics) {
             SwipeAction(
-                onSwipe = { commit(currentOnSwipeLeft, if (removeOnSwipeLeft) null else leftAction) },
+                onSwipe = {
+                    if (plusSwap) {
+                        commit(currentOnSwipeRight, playNext)
+                    } else {
+                        commit(currentOnSwipeLeft, if (removeOnSwipeLeft) null else leftAction)
+                    }
+                },
                 icon = {
                     Icon(
-                        if (removeOnSwipeLeft) MetrolistIcons.Outlined.Delete else MetrolistIcons.AutoMirrored.Filled.QueueMusic,
-                        contentDescription = leftAction,
+                        when {
+                            plusSwap -> MetrolistIcons.AutoMirrored.Filled.PlaylistPlay
+                            removeOnSwipeLeft -> MetrolistIcons.Outlined.Delete
+                            else -> MetrolistIcons.AutoMirrored.Filled.QueueMusic
+                        },
+                        contentDescription = if (plusSwap) playNext else leftAction,
                         modifier = Modifier.padding(16.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     )

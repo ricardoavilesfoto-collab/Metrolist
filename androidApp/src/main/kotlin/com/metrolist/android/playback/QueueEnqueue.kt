@@ -16,8 +16,9 @@ internal fun enqueueSongs(
         additions.map { song ->
             if (playNext && song.queueSourceTitle.isRecommendationGeneratedQueueSource()) {
                 song.copy(queueSourceTitle = QUEUE_SOURCE_ADDED_MANUALLY)
-            } else if (!playNext && !song.queueSourceTitle.isRecommendationGeneratedQueueSource()) {
-                song.copy(queueSourceTitle = song.queueSourceTitle ?: QUEUE_SOURCE_ADDED_MANUALLY)
+            } else if (!song.queueSourceTitle.isRecommendationGeneratedQueueSource()) {
+                // Metrolist Plus: todo lo que agrega el usuario queda marcado para la sección "Siguiente en la cola".
+                song.copy(queueSourceTitle = QUEUE_SOURCE_ADDED_MANUALLY)
             } else {
                 song
             }
@@ -27,13 +28,12 @@ internal fun enqueueSongs(
     } else {
         val (recommended, manual) = prepared.partition { it.queueSourceTitle.isRecommendationGeneratedQueueSource() }
         if (preventDuplicates) queue.removeSongs(prepared.mapTo(mutableSetOf()) { it.id }, keepCurrent = true)
-        val insertIndex =
-            queue.items.value.indices.firstOrNull {
-                it > queue.currentIndex.value &&
-                    queue.items.value[it]
-                        .queueSourceTitle
-                        .isRecommendationGeneratedQueueSource()
-            }
+        // Metrolist Plus: cola estilo Spotify. Lo agregado suena justo después de lo que ya estaba en la cola
+        // del usuario ("Siguiente en la cola") y antes del resto de la playlist.
+        val items = queue.items.value
+        var userQueueEnd = queue.currentIndex.value + 1
+        while (userQueueEnd in items.indices && items[userQueueEnd].queueSourceTitle == QUEUE_SOURCE_ADDED_MANUALLY) userQueueEnd++
+        val insertIndex = userQueueEnd.takeIf { it in items.indices }
         queue.addToQueue(manual, preventDuplicates, insertIndex)
         queue.addToQueue(recommended, preventDuplicates)
     }

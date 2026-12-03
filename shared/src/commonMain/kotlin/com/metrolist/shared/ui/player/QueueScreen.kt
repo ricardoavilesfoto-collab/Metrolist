@@ -43,6 +43,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import com.metrolist.shared.generated.resources.plus_next_from
+import com.metrolist.shared.generated.resources.plus_next_from_queue
+import com.metrolist.shared.generated.resources.plus_up_next
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
@@ -285,6 +288,7 @@ data class QueueTrack(
     val entryKey: Long = -1L,
     val uniqueKey: String = id,
     val thumbnailAspectRatio: Float = 1f,
+    val plusUserQueued: Boolean = false, // Metrolist Plus
 )
 
 internal fun prepareQueueTracks(
@@ -310,6 +314,7 @@ internal fun prepareQueueTracks(
             entryKey = entryKey,
             uniqueKey = entryKey.toString(),
             thumbnailAspectRatio = item.thumbnailAspectRatio,
+            plusUserQueued = item.isUserQueued, // Metrolist Plus
         )
     }
 
@@ -695,6 +700,24 @@ fun QueueScreen(
                                 }
                             }
 
+                            // Metrolist Plus: secciones "Siguiente en la cola" y "Siguiente desde…" como en Spotify.
+                            val plusCurrentIndex = state.tracks.indexOfFirst { it.entryKey == state.currentEntryKey }
+                            if (plusCurrentIndex >= 0 && index > plusCurrentIndex) {
+                                val previousUserQueued = index - 1 > plusCurrentIndex && state.tracks[index - 1].plusUserQueued
+                                when {
+                                    track.plusUserQueued && index == plusCurrentIndex + 1 -> {
+                                        QueueSectionHeading(stringResource(Res.string.plus_up_next))
+                                    }
+
+                                    !track.plusUserQueued && (index == plusCurrentIndex + 1 || previousUserQueued) -> {
+                                        QueueSectionHeading(
+                                            state.playlist?.name?.takeIf(String::isNotBlank)?.let {
+                                                stringResource(Res.string.plus_next_from, it)
+                                            } ?: stringResource(Res.string.plus_next_from_queue),
+                                        )
+                                    }
+                                }
+                            }
                             ReorderableItem(
                                 state = reorderableState,
                                 key = track.uniqueKey,

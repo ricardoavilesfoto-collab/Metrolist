@@ -36,4 +36,7 @@
     <string name="plus_save_audio_started">Saving "%1$s"…</string>
     <string name="plus_save_audio_done">Saved to Music/Metrolist: %1$s</string>
     <string name="plus_save_audio_error">Could not save the file</string>
+    <string name="plus_up_next">Next in queue</string>
+    <string name="plus_next_from">Next from: %1$s</string>
+    <string name="plus_next_from_queue">Next from your playlist</string>
 </resources>
