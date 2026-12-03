@@ -894,6 +894,17 @@ fun AutoPlaylistScreen(
                             playerConnection?.shuffleQueue(displayedSongs, autoPlaylistTitle(currentType), finite = true)
                         }
                     },
+                    onPlusShuffle = {
+                        // Metrolist Plus
+                        playbackRequestGeneration++
+                        com.metrolist.android.plus.PlusShuffle.start(
+                            scope,
+                            context,
+                            playerConnection,
+                            displayedSongs,
+                            autoPlaylistTitle(currentType),
+                        )
+                    },
                     onTrackClick = { _, index ->
                         if (selection.active) {
                             selection.toggle(displayedSongs[index].id)

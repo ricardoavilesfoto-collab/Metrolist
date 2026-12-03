@@ -26,6 +26,7 @@ import com.metrolist.shared.api.musicvideo.MusicTrackResult
 import com.metrolist.shared.api.musicvideo.MusicVideoResolver
 import com.metrolist.shared.api.musicvideo.MusicVideoResult
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.plus_recommended
 import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.model.AgentInfo
 import com.metrolist.shared.model.AlbumTiny
@@ -2199,7 +2200,15 @@ class PlayerViewModel(
             QueueItemUiModel(
                 id = id,
                 title = title,
-                artists = artists.joinToString(", ") { it.name }.ifBlank { getString(Res.string.unknown) },
+                artists =
+                    artists.joinToString(", ") { it.name }.ifBlank { getString(Res.string.unknown) }.let {
+                        // Metrolist Plus: las que intercaló "Aleatorio Plus" se marcan como recomendadas.
+                        if (queueSourceTitle == com.metrolist.shared.plus.QUEUE_SOURCE_PLUS_RECOMMENDED) {
+                            getString(Res.string.plus_recommended) + " · " + it
+                        } else {
+                            it
+                        }
+                    },
                 thumbnail = thumbnail,
                 duration = duration.toDurationMillis(),
                 isExplicit = isExplicit,

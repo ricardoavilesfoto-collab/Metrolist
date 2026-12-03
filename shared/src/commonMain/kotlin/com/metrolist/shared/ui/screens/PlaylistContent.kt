@@ -183,6 +183,7 @@ fun PlaylistContent(
     onMoreOptions: (() -> Unit)? = null,
     onEdit: (() -> Unit)? = null,
     onAddSong: (() -> Unit)? = null,
+    onPlusShuffle: (() -> Unit)? = null, // Metrolist Plus
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val currentQueueItemIdState = rememberUpdatedState(currentQueueItemId)
@@ -450,6 +451,7 @@ fun PlaylistContent(
                                                             showPlayback = showPlayback,
                                                             isFavorite = isFavorite,
                                                             onFavorite = onAddToLibrary,
+                                                            onPlusShuffle = onPlusShuffle,
                                                             buttonHeight = 48.dp,
                                                         )
                                                     }
@@ -657,6 +659,7 @@ fun PlaylistContent(
                                                             showPlayback = showPlayback,
                                                             isFavorite = isFavorite,
                                                             onFavorite = onAddToLibrary,
+                                                            onPlusShuffle = onPlusShuffle,
                                                             buttonHeight = 40.dp,
                                                         )
                                                     }

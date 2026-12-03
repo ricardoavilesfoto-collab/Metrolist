@@ -41,4 +41,7 @@
     <string name="plus_next_from_queue">Next from your playlist</string>
     <string name="plus_output_phone">This phone</string>
     <string name="plus_output_headphones">Headphones</string>
+    <string name="plus_shuffle_plus">Shuffle Plus</string>
+    <string name="plus_shuffle_plus_preparing">Mixing your playlist with recommendations…</string>
+    <string name="plus_recommended">Recommended</string>
 </resources>

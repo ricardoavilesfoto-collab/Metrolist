@@ -48,6 +48,7 @@ fun PlaylistHeaderActions(
     isFavorite: Boolean,
     onFavorite: (() -> Unit)?,
     buttonHeight: Dp,
+    onPlusShuffle: (() -> Unit)? = null, // Metrolist Plus
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -58,6 +59,9 @@ fun PlaylistHeaderActions(
             HeaderPlaybackButtons(onPlayAll, onShuffle, playLabel, shuffleLabel, buttonHeight, Modifier.weight(1f))
         } else {
             Spacer(Modifier.weight(1f))
+        }
+        if (showPlayback && onPlusShuffle != null) {
+            com.metrolist.shared.plus.PlusShuffleButton(onPlusShuffle, buttonHeight)
         }
         if (onFavorite != null) {
             ToggleButton(

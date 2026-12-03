@@ -549,6 +549,14 @@ fun PlaylistScreen(
         }
     }
 
+    // Metrolist Plus: "Aleatorio Plus" con toda la playlist (no solo lo cargado).
+    fun plusShuffleAll() {
+        val title = playlistInfo?.title
+        viewModel.withAllSongs { all ->
+            com.metrolist.android.plus.PlusShuffle.start(coroutineScope, context, playerConnection, all, title)
+        }
+    }
+
     LaunchedEffect(playlistId, searchQuery) {
         viewModel.cancelSearchLoad()
         if (searchQuery.isNotBlank()) {
@@ -797,6 +805,7 @@ fun PlaylistScreen(
                         }
                     },
                     onShuffle = ::shuffleAll,
+                    onPlusShuffle = ::plusShuffleAll, // Metrolist Plus
                     onTrackClick = { _, index ->
                         if (index >= displayedSongs.size) {
                             val suggestionIndex = index - displayedSongs.size
