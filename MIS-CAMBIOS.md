@@ -38,7 +38,8 @@ Formato de cada entrada (la más reciente arriba):
   `constants/PreferenceKeys.kt`; Android: `ui/menu/PlaylistMenu.kt`, `ui/menu/SongMenu.kt`,
   `ui/menu/MediaDownloadAction.kt`, `ui/MetrolistApp.kt`, `playback/QueueEnqueue.kt`, `build.gradle.kts` y
   `gradle/libs.versions.toml` (media3-transformer).
-- Pendiente: tarjeta de letra deslizable y selector de salida de audio del Reproductor Plus.
+- **Salida de audio** (Reproductor Plus): debajo de los controles se ve dónde suena (teléfono, audífonos o el nombre del Bluetooth); al tocarla abre el selector de salida del sistema. Android registra la pieza en `PlusPlayerSlots` al arrancar (`androidApp/.../plus/PlusAudioOutput.kt`).
+- La v14 ya trae temporizador, letra y cola en la barra de abajo del reproductor; por eso no se pasó la tarjeta de letra de Plus 13.
 
 ## 2026-12-03 — Base de Metrolist Plus 14, subir playlists a YouTube Music y marca de playlist descargada
 - Qué:

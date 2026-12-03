@@ -202,6 +202,7 @@ import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
+import com.metrolist.shared.plus.PlusPlayerSlots
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
@@ -2818,12 +2819,16 @@ fun PlayerScreen(
                                     enter = canvasControlsEnter,
                                     exit = canvasControlsExit,
                                 ) {
-                                    Spacer(
-                                        modifier =
-                                            Modifier.height(
-                                                if (usesCompactQueuePeek) QueuePeekHeight else QueuePeekHeight + 32.dp,
-                                            ),
-                                    )
+                                    Column {
+                                        // Metrolist Plus: dónde está sonando (teléfono, audífonos, Bluetooth).
+                                        PlusPlayerSlots.audioOutput?.invoke(textBackgroundColor)
+                                        Spacer(
+                                            modifier =
+                                                Modifier.height(
+                                                    if (usesCompactQueuePeek) QueuePeekHeight else QueuePeekHeight + 32.dp,
+                                                ),
+                                        )
+                                    }
                                 }
                                 playerControlsTransition.AnimatedVisibility(
                                     visible = { (expanded, minimalUi) ->

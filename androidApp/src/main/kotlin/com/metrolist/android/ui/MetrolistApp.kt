@@ -303,6 +303,8 @@ import com.metrolist.shared.playlistimport.PlaylistImportProgressCard
 import com.metrolist.shared.playlistimport.PlaylistImportStatusManager
 import com.metrolist.shared.plus.PlusLibraryDialogHost
 import com.metrolist.shared.plus.PlusPlayingFrom
+import com.metrolist.shared.plus.PlusPlayerSlots
+import com.metrolist.android.plus.PlusAudioOutputRow
 import com.metrolist.shared.ui.screens.libraryAutoPlaylists
 import com.metrolist.shared.plus.PlusUploadSnackbar
 import com.metrolist.shared.scrobble.ScrobbleSessions
@@ -758,6 +760,7 @@ fun MetrolistApp(
         YouTubeSyncSnackbar(snackbarHostState)
         PlusUploadSnackbar(snackbarHostState) // Metrolist Plus
         PlusLibraryDialogHost() // Metrolist Plus: carpetas de la Biblioteca
+        LaunchedEffect(Unit) { PlusPlayerSlots.audioOutput = { color -> PlusAudioOutputRow(color) } } // Metrolist Plus
         LyricsTranslationSnackbar(snackbarHostState, playerViewModel.lyricsTranslationFailures)
         listenTogetherManager?.let { manager ->
             ListenTogetherGlobalEvents(manager) { snackbarHostState.showSnackbar(it) }

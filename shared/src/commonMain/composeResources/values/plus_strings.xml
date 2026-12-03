@@ -39,4 +39,6 @@
     <string name="plus_up_next">Next in queue</string>
     <string name="plus_next_from">Next from: %1$s</string>
     <string name="plus_next_from_queue">Next from your playlist</string>
+    <string name="plus_output_phone">This phone</string>
+    <string name="plus_output_headphones">Headphones</string>
 </resources>

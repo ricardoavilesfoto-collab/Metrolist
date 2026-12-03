@@ -40,4 +40,6 @@
     <string name="plus_up_next">Siguiente en la cola</string>
     <string name="plus_next_from">Siguiente desde: %1$s</string>
     <string name="plus_next_from_queue">Siguiente desde tu playlist</string>
+    <string name="plus_output_phone">Este teléfono</string>
+    <string name="plus_output_headphones">Audífonos</string>
 </resources>
