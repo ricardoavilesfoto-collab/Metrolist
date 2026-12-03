@@ -12,6 +12,38 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — Aleatorio Plus, Estadísticas Plus, "Para ti" y Biblioteca sin "Canciones"
+- Qué:
+  - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13).
+  - **Aleatorio Plus**: botón ✨ junto a Reproducir/Aleatorio en playlists y listas automáticas (Me gusta,
+    Descargadas…). Intercala una canción de la playlist con una recomendada de la radio de YouTube Music
+    (`RDAMVM<id>`) de canciones de la misma playlist: bloques de 8, máximo 3 consultas por bloque, sin repetir ni
+    meter canciones que ya están en la playlist. Se intercalan los primeros 6 bloques (48 canciones de la playlist);
+    después sigue el resto en aleatorio normal. En la cola, las recomendadas dicen "Recomendada · artista".
+  - **Estadísticas Plus** (el mismo código de Plus 13 adaptado): abre en lugar de la pantalla de estadísticas, y la
+    original queda en ⋮ → "Estadísticas clásicas". Importar/exportar `historial_metrolist_plus.db` y borrar Spotify,
+    gráficas, tops, evolución, hábitos e historial completo día por día. Usa sus propias bases
+    `plus_historial.db` y `plus_habitos.db`; del historial de Metrolist solo lee `event`, `song`,
+    `song_artist_map` y `artist`.
+  - **Registro de hábitos**: cada canción que suena guarda cuánto se escuchó, si se saltó, si estaba en aleatorio y
+    la salida de audio. Respeta "Pausar historial".
+  - **"Para ti"** hasta arriba del Inicio si se importó Spotify (para esta hora, redescubre, radio de tu artista,
+    top de siempre y por año).
+- No se pasó: "Enseñarle tu historial a YouTube Music". Plus 14 sincroniza el historial con YouTube y meter
+  reproducciones de Spotify en `event` podría subirlas o mezclarse con esa sincronización.
+- Ya incluido en la v14 original: transferir música (Integraciones → importar playlists de Spotify, Deezer, Apple
+  Music, Amazon, Tidal y CSV) y los ajustes de batería.
+- Archivos propios: `shared/.../plus/PlusShuffleButton.kt`, `PlusQueueSource.kt`; `androidApp/.../plus/PlusShuffle.kt`;
+  `androidApp/.../plus/stats/` (`PlusHistoryStore`, `PlusStatsViewModel`, `PlusStatsScreen`, `PlusCharts`,
+  `PlusHistoryListScreen`, `PlusListenLog`, `PlusForYou`, `PlusMatcher`, `PlusStatsHost`);
+  `res/values*/plus_stats_strings.xml`; íconos `res/drawable/plus_ic_*.xml`.
+- Archivos del original modificados (marcados `Metrolist Plus`): `ui/screens/LibraryContent.kt` (chips),
+  `ui/components/PlaylistHeaderActions.kt` y `ui/screens/PlaylistContent.kt` (parámetro `onPlusShuffle`),
+  `viewmodels/PlayerViewModel.kt` (etiqueta "Recomendada"); Android: `ui/screens/PlaylistScreen.kt`,
+  `ui/screens/AutoPlaylistScreen.kt`, `ui/screens/HomeScreen.kt` (fila "Para ti"), `ui/MetrolistApp.kt`
+  (`PlusStatsHost` en `Screen.Statistics`), `playback/AndroidListeningHistory.kt` y `playback/MusicService.kt`
+  (`plusOnListen`), `plus/PlusAudioOutput.kt` (`currentPlusAudioOutput` ahora `internal`).
+
 ## 2026-12-03 — Funciones de Plus 13 que Ricardo más usa
 - Qué:
   - **Carpetas y playlists fijadas** en la Biblioteca (pestañas Todo y Playlists, sin buscador ni orden manual):
