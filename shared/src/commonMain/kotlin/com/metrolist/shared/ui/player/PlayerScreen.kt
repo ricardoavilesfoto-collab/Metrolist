@@ -799,6 +799,7 @@ fun PlayerScreen(
     onNavigateToArtist: (String) -> Unit = {},
     onNavigateToListenTogether: () -> Unit = {},
     onNavigateToIntegrations: () -> Unit = {},
+    onPlayingFromClick: ((String) -> Unit)? = null, // Metrolist Plus
     modifier: Modifier = Modifier,
     requestPlayPauseFocus: Boolean = false,
     onPlayPauseFocusRequested: () -> Unit = {},
@@ -2058,7 +2059,13 @@ fun PlayerScreen(
                                                                     color = textBackgroundColor.copy(alpha = 0.8f),
                                                                     maxLines = 1,
                                                                     modifier =
-                                                                        Modifier.playbackMarquee(
+                                                                        // Metrolist Plus: tocar el nombre abre la playlist o el álbum.
+                                                                        Modifier
+                                                                            .then(
+                                                                                onPlayingFromClick?.let { open ->
+                                                                                    Modifier.clickable { open(playingFrom) }
+                                                                                } ?: Modifier,
+                                                                            ).playbackMarquee(
                                                                             iterations = if (LocalPlayerContentActive.current) 1 else 0,
                                                                             initialDelayMillis = 3000,
                                                                             velocity = 30.dp,

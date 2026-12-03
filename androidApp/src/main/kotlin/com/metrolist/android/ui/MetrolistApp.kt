@@ -302,6 +302,8 @@ import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playlistimport.PlaylistImportProgressCard
 import com.metrolist.shared.playlistimport.PlaylistImportStatusManager
 import com.metrolist.shared.plus.PlusLibraryDialogHost
+import com.metrolist.shared.plus.PlusPlayingFrom
+import com.metrolist.shared.ui.screens.libraryAutoPlaylists
 import com.metrolist.shared.plus.PlusUploadSnackbar
 import com.metrolist.shared.scrobble.ScrobbleSessions
 import com.metrolist.shared.settings.MiniPlayerType
@@ -774,6 +776,7 @@ fun MetrolistApp(
         val downloadRequests by downloadManager.requests.collectAsState()
 
         val currentSong by playerConnection.currentSong.collectAsState(initial = null)
+        val plusAutoPlaylists = libraryAutoPlaylists() // Metrolist Plus
         val isPlaying by playerConnection.isPlaying.collectAsState()
         val hasMedia = currentSong != null
         LaunchedEffect(Unit) {
@@ -1996,6 +1999,17 @@ fun MetrolistApp(
                                 onNavigateToIntegrations = {
                                     playerBottomSheetState.collapseSoft()
                                     navigator.navigate(Screen.Integrations)
+                                },
+                                // Metrolist Plus: "Reproduciendo desde…" abre la playlist o el álbum.
+                                onPlayingFromClick = { title ->
+                                    coroutineScope.launch {
+                                        val destination =
+                                            PlusPlayingFrom.resolve(database, title, plusAutoPlaylists, currentSong)
+                                        if (destination != null) {
+                                            playerBottomSheetState.collapseSoft()
+                                            navigator.navigate(destination)
+                                        }
+                                    }
                                 },
                             )
                         }
