@@ -309,6 +309,7 @@ fun HomeScreen(
                         }
                     }
                 }
+                if (!isTv) item(key = "plus_for_you") { com.metrolist.android.plus.stats.PlusForYouRow() } // Metrolist Plus
                 when {
                     uiState.showLoadingPlaceholder -> {
                         item(key = "home_loading") {

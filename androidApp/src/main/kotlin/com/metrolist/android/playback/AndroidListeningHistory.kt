@@ -23,6 +23,7 @@ internal class AndroidListeningHistory(
     private val recordPlay: suspend (SongItem, Long) -> Unit,
     private val nowMs: () -> Long = SystemClock::elapsedRealtime,
     private val writerScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val plusOnListen: ((SongItem, Long, Boolean) -> Unit)? = null, // Metrolist Plus: registro de hábitos
 ) {
     private var pendingWrite: Job? = null
     private var listeningSongId: String? = null
@@ -91,6 +92,7 @@ internal class AndroidListeningHistory(
         listeningSongId = null
         listeningClock.reset()
         listeningIsPlaying = false
+        if (song != null && enabled && !Settings.shared.pauseListenHistory) plusOnListen?.invoke(song, playTime, player.isShuffleEnabled)
         if (song != null && enabled && !Settings.shared.pauseListenHistory && playTime >= Settings.shared.historyDuration * 1000L) {
             val previousWrite = pendingWrite
             pendingWrite =

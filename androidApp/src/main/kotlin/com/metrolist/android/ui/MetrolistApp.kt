@@ -2942,17 +2942,23 @@ fun getEntryProvider(
         }
 
         entry<Screen.Statistics>(metadata = navTabMetadata) {
-            StatsScreen(
-                onNavigateBack = { navigator.goBack() },
-                onOpenDetail = {
-                    detail,
-                    period,
-                    dateRange,
-                    mode,
-                    ->
-                    navigator.navigate(Screen.StatisticsDetail(detail, period, dateRange, mode))
-                },
-            )
+            // Metrolist Plus: Estadísticas Plus primero; la original queda como "Estadísticas clásicas".
+            com.metrolist.android.plus.stats.PlusStatsHost(
+                onBack = { navigator.goBack() },
+                onOpenArtist = { navigator.navigate(Screen.Artist(it)) },
+            ) { backToPlus ->
+                StatsScreen(
+                    onNavigateBack = backToPlus,
+                    onOpenDetail = {
+                        detail,
+                        period,
+                        dateRange,
+                        mode,
+                        ->
+                        navigator.navigate(Screen.StatisticsDetail(detail, period, dateRange, mode))
+                    },
+                )
+            }
         }
 
         entry<Screen.Wrapped>(metadata = navTabMetadata) {

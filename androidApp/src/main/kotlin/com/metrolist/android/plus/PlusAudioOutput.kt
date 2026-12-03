@@ -104,7 +104,7 @@ private fun Context.selectedSystemRouteName(): String? =
         null
     }
 
-private fun Context.currentPlusAudioOutput(): PlusAudioOutputInfo {
+internal fun Context.currentPlusAudioOutput(): PlusAudioOutputInfo {
     val outputs =
         runCatching {
             getSystemService(AudioManager::class.java)?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.toList()

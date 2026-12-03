@@ -710,7 +710,15 @@ class MusicService :
                 awaitLikes = { (application as App).startup.await() },
             )
         scrobbleManager = ScrobbleManager(serviceScope)
-        listeningHistory = AndroidListeningHistory(player, serviceScope, getKoin().get<PlayHistoryRepository>()::recordLocalPlay)
+        listeningHistory =
+            AndroidListeningHistory(
+                player,
+                serviceScope,
+                getKoin().get<PlayHistoryRepository>()::recordLocalPlay,
+                plusOnListen = { song, playedMs, shuffle ->
+                    com.metrolist.android.plus.stats.PlusListenLog.record(this, song, playedMs, shuffle) // Metrolist Plus
+                },
+            )
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,
