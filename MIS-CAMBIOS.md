@@ -12,6 +12,14 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — "Fecha añadida": flecha hacia arriba = lo más reciente arriba
+- Qué: al ordenar por "Fecha añadida" (playlists y "Me gusta"), la flecha hacia arriba pone lo último agregado
+  hasta arriba y la flecha hacia abajo hasta abajo. Antes era al revés. "Me gusta" ahora empieza con la flecha hacia
+  arriba (quien la tenía hacia abajo la ve al revés y la toca una vez).
+- Archivos del original modificados (marcados `Metrolist Plus`): `model/PlaylistSongSorting.kt` (`sortedForPlaylist`
+  invierte la dirección solo en `DATE_ADDED`), `ui/components/AddSongSources.kt` (pide recientes primero con la nueva
+  convención) y `settings/Settings.kt` (`likedSongSortDirection` por defecto `ASCENDING`).
+
 ## 2026-12-03 — Aleatorio Plus, Estadísticas Plus, "Para ti" y Biblioteca sin "Canciones"
 - Qué:
   - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13), y "Nueva carpeta" en el menú del botón "Nueva playlist" (`LibraryScreen.kt`).

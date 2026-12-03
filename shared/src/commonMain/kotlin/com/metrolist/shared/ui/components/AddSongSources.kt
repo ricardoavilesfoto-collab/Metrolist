@@ -106,7 +106,7 @@ fun AddSongSources(
                         BlockedContent.filterSongs(
                             likedSongs
                                 .filter { !it.isPodcast && (isLocalPlaylist || !it.isLocal) }
-                                .sortedForLikedPlaylist(PlaylistSongSort.DATE_ADDED, SortDirection.DESCENDING, likedRecency),
+                                .sortedForLikedPlaylist(PlaylistSongSort.DATE_ADDED, SortDirection.ASCENDING, likedRecency) // Metrolist Plus: ↑ = recientes arriba,
                         ),
                     )
                 } else {
