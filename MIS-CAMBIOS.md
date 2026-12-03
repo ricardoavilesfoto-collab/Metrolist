@@ -14,7 +14,10 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 2026-12-03 — Aleatorio Plus, Estadísticas Plus, "Para ti" y Biblioteca sin "Canciones"
 - Qué:
-  - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13), y botón "Nueva carpeta" arriba de la pestaña Playlists.
+  - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13), y "Nueva carpeta" en el menú del botón "Nueva playlist" (`LibraryScreen.kt`).
+  - **Ícono de descargado verde Spotify** (círculo verde con flecha negra, como Plus 13) en canciones, cola,
+    artistas, Inicio y playlists de la Biblioteca: `ui/icons/SongStatusIcons.kt` (`Downloaded`) y el tinte en
+    `LibraryContent.kt` (`DownloadedCollectionIcon`).
   - **Aleatorio Plus**: botón ✨ junto a Reproducir/Aleatorio en playlists y listas automáticas (Me gusta,
     Descargadas…). Intercala una canción de la playlist con una recomendada de la radio de YouTube Music
     (`RDAMVM<id>`) de canciones de la misma playlist: bloques de 8, máximo 3 consultas por bloque, sin repetir ni

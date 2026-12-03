@@ -106,6 +106,9 @@ import com.metrolist.shared.generated.resources.action_cannot_be_undone
 import com.metrolist.shared.generated.resources.android_auto_youtube_playlist
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.create_playlist
+import com.metrolist.shared.generated.resources.plus_new_folder
+import com.metrolist.shared.plus.PlusLibraryDialog
+import com.metrolist.shared.plus.PlusLibraryDialogs
 import com.metrolist.shared.generated.resources.delete
 import com.metrolist.shared.generated.resources.delete_playlist_question
 import com.metrolist.shared.generated.resources.error_occurred
@@ -815,9 +818,9 @@ fun LibraryScreen(
             ) {
                 DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                     DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(0, 2).shape).navigationPopupSource(),
+                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(0, 3).shape).navigationPopupSource(),
                         text = { Text(stringResource(Res.string.create_playlist)) },
-                        shape = groupedMenuItemShapes(0, 2).shape,
+                        shape = groupedMenuItemShapes(0, 3).shape,
                         onClick = {
                             showNewPlaylistMenu = false
                             remoteCreationAvailable = GlobalYouTubeRepository.instance.canManagePlaylists()
@@ -826,9 +829,19 @@ fun LibraryScreen(
                         },
                     )
                     DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
+                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 3).shape),
+                        text = { Text(stringResource(Res.string.plus_new_folder)) },
+                        shape = groupedMenuItemShapes(1, 3).shape,
+                        onClick = {
+                            // Metrolist Plus: carpetas de la Biblioteca
+                            showNewPlaylistMenu = false
+                            PlusLibraryDialogs.request.value = PlusLibraryDialog.NewFolder(null)
+                        },
+                    )
+                    DropdownMenuItem(
+                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(2, 3).shape),
                         text = { Text(stringResource(Res.string.import_playlist)) },
-                        shape = groupedMenuItemShapes(1, 2).shape,
+                        shape = groupedMenuItemShapes(2, 3).shape,
                         onClick = {
                             showNewPlaylistMenu = false
                             onNavigateToPlaylistImport()

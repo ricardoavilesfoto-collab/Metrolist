@@ -64,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -532,10 +533,6 @@ fun LibraryContent(
                         if (plusFolder != null) {
                             item(key = "plus_folder_header", contentType = "plus_folder_header", span = { GridItemSpan(maxLineSpan) }) {
                                 PlusFolderHeader(plusFolder.name) { plusOpenFolder = null }
-                            }
-                        } else if (plusActive && effectiveFilter == LibraryFilter.PLAYLISTS) {
-                            item(key = "plus_new_folder", contentType = "plus_new_folder", span = { GridItemSpan(maxLineSpan) }) {
-                                com.metrolist.shared.plus.PlusNewFolderButton()
                             }
                         }
                         if (!isLoading && error) {
@@ -1309,7 +1306,7 @@ private fun DownloadedCollectionIcon(modifier: Modifier = Modifier) {
     Icon(
         imageVector = SongStatusIcons.Downloaded,
         contentDescription = stringResource(Res.string.filter_downloaded),
-        tint = MaterialTheme.colorScheme.primary,
+        tint = Color.Unspecified, // Metrolist Plus: verde Spotify
         modifier = modifier.size(20.dp),
     )
 }
