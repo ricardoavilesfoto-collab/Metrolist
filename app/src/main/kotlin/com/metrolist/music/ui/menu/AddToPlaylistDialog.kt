@@ -5,6 +5,7 @@
 
 package com.metrolist.music.ui.menu
 
+import com.metrolist.music.plus.library.PlusPlaylistAddTimes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -141,6 +142,7 @@ fun AddToPlaylistDialog(
             ids.map { it to null },
             prepend = addToPlaylistPosition.prepend,
         )
+        PlusPlaylistAddTimes.record(targetPlaylist.id, ids) // Metrolist Plus
         targetPlaylist.playlist.browseId?.let { browseId ->
             syncUtils.scheduleAddToPlaylist(browseId, targetPlaylist.id, ids)
         }

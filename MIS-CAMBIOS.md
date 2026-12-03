@@ -15,6 +15,21 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — Canción recién agregada arriba en "Fecha añadida"
+
+- Qué: al agregar canciones a una playlist desde la app (diálogo "Agregar a playlist" y "Guardar en playlists" de
+  Plus), se guarda la hora. Con el orden "Fecha añadida", esas canciones van arriba con la flecha hacia arriba y
+  abajo con la flecha hacia abajo, desde el primer momento y también después de sincronizar con YouTube.
+- Por qué: YouTube no da fechas y siempre pega lo nuevo al final. Las playlists de Ricardo vienen del script de
+  Spotify en orden "más reciente primero", así que la canción nueva quedaba hasta abajo.
+- Archivo propio: `app/.../plus/library/PlusPlaylistAddTimes.kt` (SharedPreferences `plus_playlist_add_times`,
+  hasta 3000 marcas `playlistId|songId`).
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `viewmodels/LocalPlaylistViewModel.kt`: en `CREATE_DATE` aplica `PlusPlaylistAddTimes.apply`.
+  - `ui/menu/AddToPlaylistDialog.kt`: `addSongsAndSync` llama `PlusPlaylistAddTimes.record`.
+  - `plus/library/SaveToPlaylists.kt` y `plus/sync/PlusBackground.kt` (archivos de Plus).
+- Notas: lo agregado desde YouTube Music (fuera de la app) sigue el orden de YouTube.
+
 ## 2026-12-03 — Sincronización confiable con YouTube Music y playlists que se mantienen descargadas
 - Qué:
   - **Playlists a medias**: el original deja como "pendiente" (fila de `playlist_song_map` con `setVideoId` nulo) toda

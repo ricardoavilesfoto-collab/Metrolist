@@ -5,6 +5,7 @@
 
 package com.metrolist.music.viewmodels
 
+import com.metrolist.music.plus.library.PlusPlaylistAddTimes
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -46,6 +47,10 @@ constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
     val playlistId = savedStateHandle.get<String>("playlistId")!!
+
+    init {
+        PlusPlaylistAddTimes.init(context) // Metrolist Plus
+    }
     val playlist =
         database
             .playlist(playlistId)
@@ -64,7 +69,8 @@ constructor(
                         it[HideVideoSongsKey] ?: false
                     )
                 }.distinctUntilChanged(),
-        ) { songs, (sortType, sortDescending, hideVideoSongs) ->
+            PlusPlaylistAddTimes.times, // Metrolist Plus
+        ) { songs, (sortType, sortDescending, hideVideoSongs), plusAddTimes ->
             val filteredSongs = if (hideVideoSongs) {
                 songs.filter { !it.song.song.isVideo }
             } else {
@@ -89,6 +95,14 @@ constructor(
 
                 PlaylistSongSortType.PLAY_TIME -> filteredSongs.sortedBy { it.song.song.totalPlayTime }
             }.reversed(sortDescending && sortType != PlaylistSongSortType.CUSTOM)
+                .let { sorted ->
+                    // Metrolist Plus: lo agregado desde la app es lo más reciente (flecha arriba = arriba).
+                    if (sortType == PlaylistSongSortType.CREATE_DATE) {
+                        PlusPlaylistAddTimes.apply(sorted, playlistId, plusAddTimes, newestOnTop = !sortDescending)
+                    } else {
+                        sorted
+                    }
+                }
         }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     init {

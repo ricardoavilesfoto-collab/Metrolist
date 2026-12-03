@@ -5,6 +5,7 @@ import com.metrolist.music.db.MusicDatabase
 import com.metrolist.music.extensions.isSyncEnabled
 import com.metrolist.music.playback.DownloadUtil
 import com.metrolist.music.plus.library.PlusKeptDownloads
+import com.metrolist.music.plus.library.PlusPlaylistAddTimes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +21,7 @@ object PlusBackground {
     fun start(context: Context, scope: CoroutineScope, database: MusicDatabase, downloadUtil: DownloadUtil) {
         val appContext = context.applicationContext
         PlusKeptDownloads.init(appContext)
+        PlusPlaylistAddTimes.init(appContext)
         scope.launch(Dispatchers.IO) {
             PlusKeptDownloads.seedOnce(appContext, database, downloadUtil)
             PlusKeptDownloads.watch(database, downloadUtil)

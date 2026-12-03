@@ -141,6 +141,7 @@ fun PlusSaveToPlaylistsDialog(
                 val toAdd = songIds.filterNot { it in duplicates }
                 if (toAdd.isEmpty()) return@forEach
                 database.addSongsToPlaylist(playlist, toAdd.map { it to null }, prepend = addPosition.prepend)
+                PlusPlaylistAddTimes.record(playlist.id, toAdd)
                 playlist.playlist.browseId?.let { syncUtils.scheduleAddToPlaylist(it, playlist.id, toAdd) }
             }
             val usedKeys = targets.map { it.organizationKey }
