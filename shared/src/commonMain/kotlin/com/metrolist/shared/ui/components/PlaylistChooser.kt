@@ -58,6 +58,18 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import org.jetbrains.compose.resources.pluralStringResource
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.metrolist.shared.generated.resources.plus_all_playlists
+import com.metrolist.shared.generated.resources.plus_folder_playlists
+import com.metrolist.shared.generated.resources.plus_folders
+import com.metrolist.shared.generated.resources.plus_pinned_playlists
+import com.metrolist.shared.generated.resources.plus_recent_playlists
+import com.metrolist.shared.generated.resources.plus_search_playlists
+import com.metrolist.shared.plus.PlusLibrary
+import com.metrolist.shared.plus.PlusPlaylistPicker
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -102,23 +114,85 @@ internal fun PlaylistChooser(
         remember(playlists, readOnlyPlaylists, sort, direction, librarySorting, manualOrder, playtimes) {
             inPickerOrder(playlists) + inPickerOrder(readOnlyPlaylists)
         }
+    // Metrolist Plus: buscador, recientes, fijadas y carpetas.
+    var plusQuery by remember { mutableStateOf("") }
+    var plusOpenFolders by remember { mutableStateOf(emptySet<String>()) }
+    val plusOrganization = PlusLibrary.organization
+    val plusRecents = PlusPlaylistPicker.recents()
+    val plusLabels =
+        PlusPlaylistPicker.Labels(
+            recent = stringResource(Res.string.plus_recent_playlists),
+            pinned = stringResource(Res.string.plus_pinned_playlists),
+            folders = stringResource(Res.string.plus_folders),
+            all = stringResource(Res.string.plus_all_playlists),
+        )
+    val plusKeyOf: (Playlist) -> String = { it.playlist.browseId ?: it.id }
+    val plusEntries =
+        remember(sortedPlaylists, plusQuery, plusOrganization, plusRecents, plusOpenFolders, plusLabels) {
+            PlusPlaylistPicker.arrange(
+                sortedPlaylists,
+                plusQuery,
+                plusKeyOf,
+                { it.title },
+                plusOrganization,
+                plusRecents,
+                plusOpenFolders,
+                plusLabels,
+            )
+        }
     PlaylistChooserContent(
         playlists =
-            sortedPlaylists.map { playlist ->
-                PlaylistChoice(
-                    id = playlist.id,
-                    title = playlist.title,
-                    artwork = libraryArtwork(playlist.id, playlist.thumbnailUrl, playlist.playlist.customThumbnailUrl),
-                    songCount = playlist.songCount,
-                )
+            plusEntries.map { entry ->
+                val playlist = entry.playlist
+                if (playlist == null) {
+                    PlaylistChoice(
+                        id = entry.key,
+                        title = entry.title,
+                        artwork = null,
+                        songCount = entry.count,
+                        key = entry.key,
+                        plusKind = entry.kind,
+                        plusOpen = entry.open,
+                    )
+                } else {
+                    PlaylistChoice(
+                        id = playlist.id,
+                        title = playlist.title,
+                        artwork = libraryArtwork(playlist.id, playlist.thumbnailUrl, playlist.playlist.customThumbnailUrl),
+                        songCount = playlist.songCount,
+                        key = entry.key,
+                    )
+                }
             },
         membership = membership,
         onDismiss = onDismiss,
-        onChoosePlaylist = { id -> playlists.firstOrNull { it.id == id }?.let(onChoosePlaylist) },
+        onChoosePlaylist = { id ->
+            val folderId = id.takeIf { it.startsWith(PlusPlaylistPicker.FOLDER_PREFIX) }?.removePrefix(PlusPlaylistPicker.FOLDER_PREFIX)
+            if (folderId != null) {
+                plusOpenFolders = if (folderId in plusOpenFolders) plusOpenFolders - folderId else plusOpenFolders + folderId
+            } else {
+                playlists.firstOrNull { it.id == id }?.let(onChoosePlaylist)
+            }
+        },
         selectedIds = selectedIds,
         completedIds = completedIds,
         failedIds = failedIds,
-        onAdd = onAdd,
+        onAdd = {
+            PlusPlaylistPicker.rememberUsed(
+                playlists.filter { it.id in selectedIds && it.id !in completedIds }.map(plusKeyOf),
+            )
+            onAdd()
+        },
+        searchContent = {
+            OutlinedTextField(
+                value = plusQuery,
+                onValueChange = { plusQuery = it },
+                singleLine = true,
+                placeholder = { Text(stringResource(Res.string.plus_search_playlists)) },
+                leadingIcon = { Icon(MetrolistIcons.Outlined.Search, contentDescription = null) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        },
         modifier = modifier,
         onCreatePlaylist = onCreatePlaylist,
         busy = busy,
@@ -134,6 +208,10 @@ data class PlaylistChoice(
     val artwork: String?,
     val songCount: Int?,
     val author: String? = null,
+    // Metrolist Plus: una playlist puede salir en varias secciones, así que la fila lleva su propia llave.
+    val key: String = id,
+    val plusKind: PlusPlaylistPicker.Kind = PlusPlaylistPicker.Kind.PLAYLIST,
+    val plusOpen: Boolean = false,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -156,6 +234,7 @@ fun PlaylistChooserContent(
     readOnlyIds: Set<String> = emptySet(),
     onCancel: (() -> Unit)? = null,
     statusContent: @Composable () -> Unit = {},
+    searchContent: @Composable () -> Unit = {}, // Metrolist Plus
     // A bottom sheet dismisses by drag, back or scrim, so it drops the close button and fills its full height.
     sheet: Boolean = false,
 ) {
@@ -212,6 +291,7 @@ fun PlaylistChooserContent(
         statusContent()
 
         PlaylistPickerOrderControls(Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        searchContent() // Metrolist Plus
 
         DragScrollableColumn(
             modifier = Modifier.fillMaxWidth().weight(1f, fill = sheet),
@@ -243,7 +323,42 @@ fun PlaylistChooserContent(
                 }
             }
 
-            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { index, playlist ->
+            itemsIndexed(playlists, key = { _, playlist -> playlist.key }) { index, playlist ->
+                // Metrolist Plus: encabezados de sección y carpetas.
+                if (playlist.plusKind == PlusPlaylistPicker.Kind.HEADER) {
+                    Text(
+                        playlist.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp),
+                    )
+                    return@itemsIndexed
+                }
+                if (playlist.plusKind == PlusPlaylistPicker.Kind.FOLDER) {
+                    val count = playlist.songCount ?: 0
+                    Material3MenuGroupItem(
+                        item =
+                            Material3MenuItemData(
+                                icon = { Icon(MetrolistIcons.Outlined.LibraryMusic, contentDescription = null) },
+                                title = { Text(playlist.title) },
+                                description = { Text(pluralStringResource(Res.plurals.plus_folder_playlists, count, count)) },
+                                onClick = { onChoosePlaylist(playlist.id) },
+                                trailingContent = {
+                                    Icon(
+                                        if (playlist.plusOpen) {
+                                            MetrolistIcons.Outlined.KeyboardArrowUp
+                                        } else {
+                                            MetrolistIcons.Outlined.KeyboardArrowDown
+                                        },
+                                        contentDescription = null,
+                                    )
+                                },
+                            ),
+                        index = index,
+                        count = playlists.size,
+                    )
+                    return@itemsIndexed
+                }
                 val containsSongs = playlist.id in membership
                 val readOnly = playlist.id in readOnlyIds
                 val contentModifier = if (readOnly) Modifier.alpha(READ_ONLY_CONTENT_ALPHA) else Modifier

@@ -6,4 +6,29 @@
     <string name="plus_upload_started">Uploading "%1$s" to YouTube Music (%2$d songs)</string>
     <string name="plus_upload_done">"%1$s" is now on YouTube Music</string>
     <string name="plus_upload_done_skipped">"%1$s" is now on YouTube Music. %2$d local files stay only on this device.</string>
+    <!-- Carpetas y playlists fijadas -->
+    <string name="plus_pin_in_library">Pin in Library</string>
+    <string name="plus_unpin_from_library">Unpin from Library</string>
+    <string name="plus_move_to_folder">Move to folder</string>
+    <string name="plus_remove_from_folder">Remove from "%1$s"</string>
+    <string name="plus_new_folder">New folder</string>
+    <string name="plus_folder_name">Folder name</string>
+    <string name="plus_rename_folder">Rename folder</string>
+    <string name="plus_delete_folder">Delete folder</string>
+    <string name="plus_delete_folder_message">"%1$s" will be deleted. Its playlists stay in your Library.</string>
+    <string name="plus_create">Create</string>
+    <string name="plus_save">Save</string>
+    <string name="plus_cancel">Cancel</string>
+    <string name="plus_delete">Delete</string>
+    <string name="plus_back_to_library">Library</string>
+    <string name="plus_pinned">Pinned</string>
+    <plurals name="plus_folder_playlists">
+        <item quantity="one">Folder • %1$d playlist</item>
+        <item quantity="other">Folder • %1$d playlists</item>
+    </plurals>
+    <string name="plus_recent_playlists">Recently used</string>
+    <string name="plus_pinned_playlists">Pinned</string>
+    <string name="plus_folders">Folders</string>
+    <string name="plus_all_playlists">All playlists</string>
+    <string name="plus_search_playlists">Search playlists</string>
 </resources>

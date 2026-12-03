@@ -55,6 +55,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -128,6 +129,12 @@ import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
 import com.metrolist.shared.storage.DownloadedPlaylists
+import com.metrolist.shared.plus.PlusFolderBackHandler
+import com.metrolist.shared.plus.PlusFolderHeader
+import com.metrolist.shared.plus.PlusLibrary
+import com.metrolist.shared.plus.PlusLibraryDialogHost
+import com.metrolist.shared.plus.PlusPinnedIcon
+import com.metrolist.shared.generated.resources.plus_folder_playlists
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -383,6 +390,7 @@ fun LibraryContent(
             }
         }
 
+    var plusOpenFolder by rememberSaveable { mutableStateOf<String?>(null) } // Metrolist Plus
     val toggleSearch = {
         if (isSearchOpen) onSearchQueryChange?.invoke("")
         onSearchToggle()
@@ -393,12 +401,23 @@ fun LibraryContent(
             ContainedLoadingIndicator(Modifier.align(Alignment.Center))
             return@Box
         }
-        val searchedItems =
+        val plusSourceItems =
             remember(prepared, reorderEnabled, reorderOrder) {
                 if (reorderEnabled) orderLibraryItems(prepared, reorderOrder) else prepared
             }
+        // Metrolist Plus: carpetas y playlists fijadas.
+        val plusOrganization = PlusLibrary.organization
+        val plusActive =
+            searchQuery.isBlank() && !reorderEnabled && (effectiveFilter == null || effectiveFilter == LibraryFilter.PLAYLISTS)
+        val plusFolder = plusOpenFolder?.let(plusOrganization::folder)?.takeIf { plusActive }
+        val searchedItems =
+            remember(plusSourceItems, plusOrganization, plusActive, plusFolder) {
+                if (plusActive) PlusLibrary.arrange(plusSourceItems, plusOrganization, plusFolder?.id) else plusSourceItems
+            }
 
         val haptics = rememberMetrolistHaptics()
+        PlusLibraryDialogHost() // Metrolist Plus
+        PlusFolderBackHandler(enabled = plusFolder != null) { plusOpenFolder = null } // Metrolist Plus
 
         fun moveItem(
             from: YTItem,
@@ -512,6 +531,11 @@ fun LibraryContent(
                                 )
                             }
                         }
+                        if (plusFolder != null) {
+                            item(key = "plus_folder_header", contentType = "plus_folder_header", span = { GridItemSpan(maxLineSpan) }) {
+                                PlusFolderHeader(plusFolder.name) { plusOpenFolder = null }
+                            }
+                        }
                         if (!isLoading && error) {
                             item(key = "library_error", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
                                 Column(Modifier.fillMaxWidth().padding(24.dp)) {
@@ -607,7 +631,12 @@ fun LibraryContent(
                                         item,
                                         isGridView,
                                         {
-                                            dispatchLibraryItemClick(searchedItems, index, onPlaySongs, onItemClick)
+                                            val plusFolderId = PlusLibrary.folderIdOf(item) // Metrolist Plus
+                                            if (plusFolderId != null) {
+                                                plusOpenFolder = plusFolderId
+                                            } else {
+                                                dispatchLibraryItemClick(searchedItems, index, onPlaySongs, onItemClick)
+                                            }
                                         },
                                     ) {
                                         LibraryItem(
@@ -1011,7 +1040,13 @@ private fun LibraryItem(
         } else {
             albumPlayOverlay(onAlbumPlay)
         }
-    val subtitle =
+    // Metrolist Plus: las carpetas dicen cuántas playlists tienen.
+    val plusFolderSubtitle =
+        (item as? PlaylistItem)?.takeIf(PlusLibrary::isFolderItem)?.let {
+            val count = it.songCount?.toIntOrNull() ?: 0
+            pluralStringResource(Res.plurals.plus_folder_playlists, count, count)
+        }
+    val plusBaseSubtitle =
         when (item) {
             is SongItem -> {
                 item.artists.joinToString { it.displayName }
@@ -1052,6 +1087,13 @@ private fun LibraryItem(
     val isDownloaded =
         (item as? PlaylistItem)?.let { it.isDownloaded || DownloadedPlaylists.contains(it.id) } == true ||
             (item as? AlbumItem)?.isDownloaded == true
+    val subtitle = plusFolderSubtitle ?: plusBaseSubtitle
+    // Metrolist Plus: marca de fijada.
+    val isPlusPinned =
+        (item as? PlaylistItem)?.let { playlist ->
+            val key = PlusLibrary.folderIdOf(playlist)?.let(PlusLibrary::folderKey) ?: PlusLibrary.playlistKey(playlist)
+            PlusLibrary.organization.isPinned(key)
+        } == true
     val artistId = (item as? ArtistItem)?.id
     val localArtwork =
         (item as? PlaylistItem)
@@ -1076,6 +1118,7 @@ private fun LibraryItem(
                 isPlaying = isPlaying,
             )
             if (isDownloaded) DownloadedCollectionIcon(Modifier.align(Alignment.TopEnd).padding(8.dp))
+            if (isPlusPinned) PlusPinnedIcon(Modifier.align(Alignment.BottomEnd).padding(8.dp)) // Metrolist Plus
             reorderHandle?.invoke(Modifier.align(Alignment.TopStart))
         }
     } else {
@@ -1104,6 +1147,7 @@ private fun LibraryItem(
                     isPlaying = isPlaying,
                 )
             }
+            if (isPlusPinned) PlusPinnedIcon(Modifier.padding(start = 8.dp)) // Metrolist Plus
             if (isDownloaded) DownloadedCollectionIcon(Modifier.padding(horizontal = 8.dp))
             reorderHandle?.invoke(Modifier)
         }

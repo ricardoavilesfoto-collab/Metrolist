@@ -6,4 +6,30 @@
     <string name="plus_upload_started">Subiendo «%1$s» a YouTube Music (%2$d canciones)</string>
     <string name="plus_upload_done">«%1$s» ya está en YouTube Music</string>
     <string name="plus_upload_done_skipped">«%1$s» ya está en YouTube Music. %2$d archivos locales se quedan solo en este teléfono.</string>
+    <!-- Carpetas y playlists fijadas -->
+    <string name="plus_pin_in_library">Fijar en la Biblioteca</string>
+    <string name="plus_unpin_from_library">Dejar de fijar</string>
+    <string name="plus_move_to_folder">Mover a carpeta</string>
+    <string name="plus_remove_from_folder">Sacar de "%1$s"</string>
+    <string name="plus_new_folder">Nueva carpeta</string>
+    <string name="plus_folder_name">Nombre de la carpeta</string>
+    <string name="plus_rename_folder">Cambiar nombre</string>
+    <string name="plus_delete_folder">Eliminar carpeta</string>
+    <string name="plus_delete_folder_message">Se eliminará "%1$s". Sus playlists se quedan en tu Biblioteca.</string>
+    <string name="plus_create">Crear</string>
+    <string name="plus_save">Guardar</string>
+    <string name="plus_cancel">Cancelar</string>
+    <string name="plus_delete">Eliminar</string>
+    <string name="plus_back_to_library">Biblioteca</string>
+    <string name="plus_pinned">Fijada</string>
+    <plurals name="plus_folder_playlists">
+        <item quantity="one">Carpeta • %1$d playlist</item>
+        <item quantity="many">Carpeta • %1$d playlists</item>
+        <item quantity="other">Carpeta • %1$d playlists</item>
+    </plurals>
+    <string name="plus_recent_playlists">Usadas recientemente</string>
+    <string name="plus_pinned_playlists">Fijadas</string>
+    <string name="plus_folders">Carpetas</string>
+    <string name="plus_all_playlists">Todas las playlists</string>
+    <string name="plus_search_playlists">Buscar playlists</string>
 </resources>

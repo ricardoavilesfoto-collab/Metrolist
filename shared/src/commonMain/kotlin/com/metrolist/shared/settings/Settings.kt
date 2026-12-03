@@ -181,6 +181,8 @@ import com.metrolist.shared.constants.PlaylistEditLockKey
 import com.metrolist.shared.constants.PlaylistPickerSortDirectionKey
 import com.metrolist.shared.constants.PlaylistPickerSortKey
 import com.metrolist.shared.constants.PlaylistSongSortingsKey
+import com.metrolist.shared.constants.PlusLibraryOrganizationKey // Metrolist Plus
+import com.metrolist.shared.constants.PlusRecentAddToPlaylistKey // Metrolist Plus
 import com.metrolist.shared.constants.PlusPendingPlaylistUploadsJsonKey // Metrolist Plus
 import com.metrolist.shared.constants.PreferWordSyncedLyricsKey
 import com.metrolist.shared.constants.PromptContinuePlaybackKey
@@ -671,6 +673,8 @@ class Settings(
     var autoDownloadSavedCollections by preference(false)
     var keepDownloadedPlaylistsJson by preference(KeepDownloadedPlaylistsJsonKey, "")
     var plusPendingPlaylistUploadsJson by preference(PlusPendingPlaylistUploadsJsonKey, "") // Metrolist Plus
+    var plusLibraryOrganization by preference(PlusLibraryOrganizationKey, "") // Metrolist Plus
+    var plusRecentAddToPlaylist by preference(PlusRecentAddToPlaylistKey, "") // Metrolist Plus
     var desktopStoppedDownloadIdsJson by preference(DesktopStoppedDownloadIdsJsonKey, "")
     var androidLastStorageAudit by preference(AndroidLastStorageAuditKey, 0L)
     var androidStorageAuditLocation by preference(AndroidStorageAuditLocationKey, "")

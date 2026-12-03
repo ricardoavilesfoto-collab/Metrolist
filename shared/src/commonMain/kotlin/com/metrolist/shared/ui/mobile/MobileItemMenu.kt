@@ -36,6 +36,9 @@ import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.plus.PlusFolderMenu
+import com.metrolist.shared.plus.PlusLibrary
+import com.metrolist.shared.plus.rememberPlusOrganizeActions
 import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
@@ -130,6 +133,11 @@ internal fun MobileItemMenu(
     scope: CoroutineScope,
     onShareText: ((String) -> Unit)? = null,
 ) {
+    // Metrolist Plus: las carpetas de la Biblioteca tienen su propio menú.
+    if (item is PlaylistItem && PlusLibrary.isFolderItem(item)) {
+        PlusFolderMenu(item, onDismiss)
+        return
+    }
     if (item is PlaylistItem && item.id.startsWith("auto:") && item.id != "auto:liked") {
         BuiltinPlaylistMenu(item, database, onDismiss)
         return
@@ -249,6 +257,7 @@ internal fun MobileItemMenu(
             val bookmark = rememberPlaylistBookmark(item, database, scope) { onError(errorText) }
             val pin = rememberSpeedDialToggle(item, database)
             var playlistSongs by remember(item, database) { mutableStateOf<List<SongItem>?>(null) }
+            val plusOrganizeActions = rememberPlusOrganizeActions(item, onDismiss) // Metrolist Plus
 
             suspend fun resolveSongs(): List<SongItem> = playlistSongs ?: loadPlaylistMenuSongs(item, database).also { playlistSongs = it }
             val playlistIsDownloaded =
@@ -334,6 +343,7 @@ internal fun MobileItemMenu(
                                     }
                                 },
                             additionalActions =
+                                plusOrganizeActions + // Metrolist Plus
                                 if (!canEditPlaylist && !item.id.startsWith("auto:")) {
                                     listOf(
                                         action(
