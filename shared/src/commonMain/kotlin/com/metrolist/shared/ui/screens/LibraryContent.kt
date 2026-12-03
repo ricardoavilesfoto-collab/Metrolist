@@ -731,7 +731,11 @@ private fun LibraryHeader(
     val ascending = sorting.direction == SortDirection.ASCENDING
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ChipShelf(
-            options = LibraryFilter.entries.filterNot { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts },
+            options =
+                LibraryFilter.entries.filterNot {
+                    // Metrolist Plus: sin la pestaña "Canciones" (Ricardo usa el buscador, "Me gusta" o "Descargadas").
+                    it == LibraryFilter.TRACKS || (it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts)
+                },
             selectedOption = selectedFilter,
             onSelectionChange = onFilterChange,
             label = { text.filterLabels.getValue(it) },
