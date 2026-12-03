@@ -32,8 +32,6 @@ fun List<SongItem>.sortedForPlaylist(
 ): List<SongItem> {
     if (sort == PlaylistSongSort.ORIGINAL) return this
     if (sort == PlaylistSongSort.DATE_ADDED) {
-        // Metrolist Plus: flecha hacia arriba = lo más reciente arriba; hacia abajo = lo más reciente abajo.
-        val direction = if (direction == SortDirection.ASCENDING) SortDirection.DESCENDING else SortDirection.ASCENDING
         if (dateAddedOrder == SortDirection.ASCENDING && all { it.playlistAddedOrder != null }) {
             return if (direction ==
                 SortDirection.ASCENDING

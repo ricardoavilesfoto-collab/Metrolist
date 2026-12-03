@@ -846,7 +846,7 @@ class Settings(
     var playlistSongSort by preference(PlaylistSongSort.ORIGINAL)
     var playlistSongSortDirection by preference(SortDirection.ASCENDING)
     var likedSongSort by preference(LikedSongSortKey, PlaylistSongSort.DATE_ADDED)
-    var likedSongSortDirection by preference(LikedSongSortDirectionKey, SortDirection.ASCENDING) // Metrolist Plus: ↑ = recientes arriba
+    var likedSongSortDirection by preference(LikedSongSortDirectionKey, SortDirection.DESCENDING)
     var cachedCollectionSort by preference(CachedCollectionSortKey, CollectionSort.NEWEST)
     var cachedCollectionSortDirection by preference(CachedCollectionSortDirectionKey, SortDirection.DESCENDING)
     var cachedSongsCustomOrder by preference(CachedSongsCustomOrderKey, "[]")
