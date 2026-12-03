@@ -127,6 +127,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
+import com.metrolist.shared.storage.DownloadedPlaylists
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -1047,7 +1048,10 @@ private fun LibraryItem(
                 ""
             }
         }
-    val isDownloaded = (item as? PlaylistItem)?.isDownloaded == true || (item as? AlbumItem)?.isDownloaded == true
+    // Metrolist Plus: una playlist que se mantiene descargada lleva la marca aunque aún baje canciones nuevas.
+    val isDownloaded =
+        (item as? PlaylistItem)?.let { it.isDownloaded || DownloadedPlaylists.contains(it.id) } == true ||
+            (item as? AlbumItem)?.isDownloaded == true
     val artistId = (item as? ArtistItem)?.id
     val localArtwork =
         (item as? PlaylistItem)

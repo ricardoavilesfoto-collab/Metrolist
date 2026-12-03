@@ -78,6 +78,7 @@ import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.previewAspectRatio
 import com.metrolist.shared.model.previewThumbnailUrl
+import com.metrolist.shared.plus.rememberPlusUploadAction
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.HiddenHomeItems
 import com.metrolist.shared.settings.displayName
@@ -579,6 +580,7 @@ fun playlistMediaMenuModel(
 ): MediaMenuModel {
     val exportPlaylistLabel = stringResource(Res.string.export_playlist)
     val syncPlaylistAction = rememberPlaylistSyncAction(playlist, onDismiss)
+    val plusUploadAction = rememberPlusUploadAction(playlist, onDismiss) // Metrolist Plus
     val selectSongsLabel = stringResource(Res.string.select_songs)
     val renameLabel = stringResource(Res.string.rename)
     val renameDesc = stringResource(Res.string.rename_playlist_description)
@@ -614,6 +616,7 @@ fun playlistMediaMenuModel(
                         action(MetrolistIcons.Outlined.Share, exportPlaylistLabel, onDismiss, it)
                     },
                     syncPlaylistAction,
+                    plusUploadAction, // Metrolist Plus
                 ),
                 listOfNotNull(
                     onSelect?.let {

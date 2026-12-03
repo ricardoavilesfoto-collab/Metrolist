@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Metrolist Plus: textos que solo existen en el fork de Ricardo. -->
+<resources>
+    <string name="plus_upload_to_youtube">Subir a YouTube Music</string>
+    <string name="plus_uploading_playlist">Subiendo a YouTube Music: %1$d de %2$d</string>
+    <string name="plus_upload_started">Subiendo «%1$s» a YouTube Music (%2$d canciones)</string>
+    <string name="plus_upload_done">«%1$s» ya está en YouTube Music</string>
+    <string name="plus_upload_done_skipped">«%1$s» ya está en YouTube Music. %2$d archivos locales se quedan solo en este teléfono.</string>
+</resources>

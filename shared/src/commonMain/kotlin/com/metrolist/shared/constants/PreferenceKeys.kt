@@ -166,6 +166,7 @@ val PlaybackClientHealthJsonKey = "playbackClientHealthJson"
 val QueuedYouTubeHistoryJsonKey = "queuedYouTubeHistoryJson"
 val DownloadQueueJsonKey = "downloadQueueJson"
 val KeepDownloadedPlaylistsJsonKey = "keepDownloadedPlaylistsJson"
+val PlusPendingPlaylistUploadsJsonKey = "plusPendingPlaylistUploadsJson" // Metrolist Plus
 val DesktopStoppedDownloadIdsJsonKey = "desktopStoppedDownloadIdsJson"
 val LastLibraryRefreshEpochKey = "lastLibraryRefreshEpoch"
 val LastLibraryRefreshAccountKey = "lastLibraryRefreshAccount"

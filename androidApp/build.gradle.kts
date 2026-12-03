@@ -261,7 +261,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        // Metrolist Plus: el workflow del fork compila con su propio paquete para instalarse junto a otras versiones.
+        applicationId = System.getenv("METROLIST_APPLICATION_ID")?.takeIf { it.isNotBlank() } ?: "com.metrolist.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 155
@@ -322,6 +323,8 @@ android {
             initWith(getByName("release"))
             buildConfigField("Boolean", "UPDATER_ENABLED", "false")
             matchingFallbacks += "release"
+            // Metrolist Plus: nombre visible de la app en el teléfono.
+            System.getenv("METROLIST_APP_NAME")?.takeIf { it.isNotBlank() }?.let { manifestPlaceholders["appLabel"] = it }
         }
         debug {
             applicationIdSuffix = ".debug"

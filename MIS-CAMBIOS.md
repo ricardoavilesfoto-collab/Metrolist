@@ -1,0 +1,44 @@
+# Mis cambios sobre Metrolist v14 (Metrolist Plus 14)
+
+Bitácora de las modificaciones de la rama `plus14` respecto al [original](https://github.com/MetrolistGroup/Metrolist).
+Los cambios de Metrolist Plus 13 están en `MIS-CAMBIOS.md` de la rama `ricardo`; se irán pasando aquí uno por uno.
+
+Formato de cada entrada (la más reciente arriba):
+
+```
+## AAAA-MM-DD — Título corto
+- Qué / Por qué / Archivos / Notas para sincronizar
+```
+
+---
+
+## 2026-12-03 — Base de Metrolist Plus 14, subir playlists a YouTube Music y marca de playlist descargada
+- Qué:
+  - **Subir a YouTube Music**: opción en el menú de las playlists que solo existen en el teléfono. Crea la
+    playlist en la cuenta y sube las canciones en orden (3 intentos por canción, sin duplicar). Solo cuando
+    todas llegaron, la playlist local se convierte en la de YouTube (misma playlist en la app, ahora sincronizada)
+    y se verifica contra YouTube. Si alguna falla, la playlist sigue local, sale el aviso "Reintentar" del original
+    y el reintento completa la misma playlist de YouTube (el id queda guardado en la preferencia
+    `plusPendingPlaylistUploadsJson`). Si la playlist estaba marcada para mantenerse descargada, la marca pasa a
+    la versión de YouTube. Los archivos de audio locales no se pueden subir y se avisa cuántos se quedaron fuera.
+  - **Marca de playlist descargada** en la Biblioteca: las playlists que se descargaron con "Descargar" llevan el
+    ícono aunque todavía estén bajando canciones nuevas (el original solo lo ponía con todas descargadas).
+  - Compilación propia: paquete `com.metrolist.music.plus14`, nombre "Metrolist Plus 14", variante `izzy`.
+- Ya incluido en la v14 original (no se tocó): las canciones nuevas de una playlist descargada se descargan
+  solas; agregar a una playlist de YouTube avisa si falla y, sin internet, queda pendiente y se reenvía; los
+  "Me gusta" pendientes se guardan y se reintentan; las playlists nuevas se crean en YouTube Music si hay sesión.
+- Por qué: Ricardo veía playlists a medias o ausentes en YouTube Music y quería que sus playlists descargadas
+  se distingan y se mantengan al día, como en Spotify.
+- Archivos propios: `shared/.../plus/PlusPlaylistUpload.kt`, `shared/.../plus/PlusPlaylistUi.kt`,
+  `composeResources/values/plus_strings.xml`, `composeResources/values-es/plus_strings.xml`,
+  `.github/workflows/metrolist-plus14.yml`, `CLAUDE.md` (en el original es un enlace a AGENTS.md), `MIS-CAMBIOS.md`.
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `shared/.../ui/menu/MediaMenuModel.kt`: acción `rememberPlusUploadAction` junto a "Sincronizar playlist".
+  - `shared/.../ui/screens/LibraryContent.kt`: `isDownloaded` también con `DownloadedPlaylists.contains`.
+  - `androidApp/.../ui/MetrolistApp.kt`: `PlusUploadSnackbar(snackbarHostState)`.
+  - `shared/.../constants/PreferenceKeys.kt` y `shared/.../settings/Settings.kt`: preferencia
+    `plusPendingPlaylistUploadsJson`.
+  - `androidApp/build.gradle.kts`: `applicationId` y nombre de la variante `izzy` desde las variables
+    `METROLIST_APPLICATION_ID` y `METROLIST_APP_NAME` (sin ellas queda igual que el original).
+- Notas para sincronizar: si el original cambia `cacheRemotePlaylist`/`refreshStoredPlaylist` o el modelo de
+  playlists locales (`isLocal`, `browseId`), revisar `PlusPlaylistUpload.convertToRemote`.
