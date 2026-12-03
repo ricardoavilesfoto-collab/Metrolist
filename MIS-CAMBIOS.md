@@ -12,6 +12,34 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — Funciones de Plus 13 que Ricardo más usa
+- Qué:
+  - **Carpetas y playlists fijadas** en la Biblioteca (pestañas Todo y Playlists, sin buscador ni orden manual):
+    fijar playlists y carpetas arriba (ícono de chincheta), crear, renombrar y eliminar carpetas, mover y sacar
+    playlists. Tocar una carpeta la abre en la misma lista, con encabezado "‹ Nombre"; el botón atrás regresa.
+    Se guarda en el ajuste `plusLibraryOrganization`, con el mismo nombre y formato JSON de Plus 13.
+  - **Agregar a playlist**: el original ya permite marcar varias; se agregó buscador y secciones "Usadas
+    recientemente", "Fijadas", "Carpetas" (se abren al tocarlas) y "Todas". Recientes en `plusRecentAddToPlaylist`.
+  - **Eliminar descargas** de una playlist no borra las canciones que también están en otra playlist que se
+    mantiene descargada (ni en "Me gusta" si se mantiene descargada).
+  - **Guardar como archivo .m4a** en el menú de una canción descargada (Música/Metrolist, Media3 Transformer).
+  - **"Reproduciendo desde…"** en el reproductor (diseño clásico) se puede tocar: abre la lista automática, la
+    playlist con ese nombre o el álbum de la canción.
+  - **Cola estilo Spotify**: "Agregar a la cola" pone la canción después de lo que ya agregó el usuario y antes del
+    resto de la playlist; la cola muestra "Siguiente en la cola" y "Siguiente desde: …". Deslizar canciones viene
+    activado y al revés que el original: derecha = agregar a la cola, izquierda = reproducir a continuación.
+- Ya incluido en la v14 original: ahorro de batería con *audio offload* automático y Discord apagado por defecto;
+  temporizador de apagado en el reproductor.
+- Archivos propios: `shared/.../plus/PlusLibraryOrganization.kt`, `PlusLibraryUi.kt`, `PlusPlaylistPicker.kt`,
+  `PlusSharedDownloads.kt`, `PlusPlayingFrom.kt`; `androidApp/.../plus/PlusAudioSaver.kt`; textos en `plus_strings.xml`.
+- Archivos del original modificados (marcados `Metrolist Plus`): `ui/screens/LibraryContent.kt`,
+  `ui/mobile/MobileItemMenu.kt`, `ui/components/PlaylistChooser.kt`, `ui/components/SwipeGestureHandler.kt`,
+  `ui/player/PlayerScreen.kt`, `ui/player/QueueScreen.kt`, `viewmodels/PlayerViewModel.kt`, `settings/Settings.kt`,
+  `constants/PreferenceKeys.kt`; Android: `ui/menu/PlaylistMenu.kt`, `ui/menu/SongMenu.kt`,
+  `ui/menu/MediaDownloadAction.kt`, `ui/MetrolistApp.kt`, `playback/QueueEnqueue.kt`, `build.gradle.kts` y
+  `gradle/libs.versions.toml` (media3-transformer).
+- Pendiente: tarjeta de letra deslizable y selector de salida de audio del Reproductor Plus.
+
 ## 2026-12-03 — Base de Metrolist Plus 14, subir playlists a YouTube Music y marca de playlist descargada
 - Qué:
   - **Subir a YouTube Music**: opción en el menú de las playlists que solo existen en el teléfono. Crea la
