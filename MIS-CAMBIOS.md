@@ -36,7 +36,7 @@ Formato de cada entrada (la más reciente arriba):
 - Archivos propios: `shared/.../plus/PlusShuffleButton.kt`, `PlusQueueSource.kt`; `androidApp/.../plus/PlusShuffle.kt`;
   `androidApp/.../plus/stats/` (`PlusHistoryStore`, `PlusStatsViewModel`, `PlusStatsScreen`, `PlusCharts`,
   `PlusHistoryListScreen`, `PlusListenLog`, `PlusForYou`, `PlusMatcher`, `PlusStatsHost`);
-  `res/values*/plus_stats_strings.xml`; íconos `res/drawable/plus_ic_*.xml`.
+  textos `plus_stats_*` y `plus_foryou_*` en `composeResources/values*/plus_strings.xml` (Android los genera desde ahí); íconos `res/drawable/plus_ic_*.xml`.
 - Archivos del original modificados (marcados `Metrolist Plus`): `ui/screens/LibraryContent.kt` (chips),
   `ui/components/PlaylistHeaderActions.kt` y `ui/screens/PlaylistContent.kt` (parámetro `onPlusShuffle`),
   `viewmodels/PlayerViewModel.kt` (etiqueta "Recomendada"); Android: `ui/screens/PlaylistScreen.kt`,
