@@ -132,7 +132,6 @@ import com.metrolist.shared.storage.DownloadedPlaylists
 import com.metrolist.shared.plus.PlusFolderBackHandler
 import com.metrolist.shared.plus.PlusFolderHeader
 import com.metrolist.shared.plus.PlusLibrary
-import com.metrolist.shared.plus.PlusLibraryDialogHost
 import com.metrolist.shared.plus.PlusPinnedIcon
 import com.metrolist.shared.generated.resources.plus_folder_playlists
 import com.metrolist.shared.ui.components.ChipShelf
@@ -416,7 +415,6 @@ fun LibraryContent(
             }
 
         val haptics = rememberMetrolistHaptics()
-        PlusLibraryDialogHost() // Metrolist Plus
         PlusFolderBackHandler(enabled = plusFolder != null) { plusOpenFolder = null } // Metrolist Plus
 
         fun moveItem(

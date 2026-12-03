@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.plus.PlusFolderMenu
+import com.metrolist.shared.plus.PlusLibrary
+import com.metrolist.shared.plus.rememberPlusOrganizeActions
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.localizedBuiltinPlaylist
 import com.metrolist.shared.ui.menu.MediaDownloadState
@@ -33,7 +36,13 @@ fun PlaylistMenu(
     showSpeedDialAction: Boolean = true,
     hideFromLibraryLabel: String? = null,
 ) {
+    // Metrolist Plus: las carpetas de la Biblioteca tienen su propio menú.
+    if (PlusLibrary.isFolderItem(playlist)) {
+        PlusFolderMenu(playlist, onDismiss)
+        return
+    }
     val playlist = localizedBuiltinPlaylist(playlist)
+    val plusOrganizeActions = rememberPlusOrganizeActions(playlist, onDismiss) // Metrolist Plus
     val download = rememberMediaDownloadAction(playlist, onDismiss, onDownload, loadSongs)
     val pin = rememberSpeedDialToggle(playlist)
     val model =
@@ -57,7 +66,7 @@ fun PlaylistMenu(
             hideFromLibraryLabel = hideFromLibraryLabel,
             onExport = onExport,
             onRename = onRename,
-            additionalActions = additionalActions,
+            additionalActions = plusOrganizeActions + additionalActions, // Metrolist Plus
             onDelete = onDelete,
         )
     MediaMenuBottomSheet(model = model, onDismissRequest = onDismiss, canDismiss = { !download.isConfirming() }) {
