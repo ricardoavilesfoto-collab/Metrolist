@@ -533,6 +533,10 @@ fun LibraryContent(
                             item(key = "plus_folder_header", contentType = "plus_folder_header", span = { GridItemSpan(maxLineSpan) }) {
                                 PlusFolderHeader(plusFolder.name) { plusOpenFolder = null }
                             }
+                        } else if (plusActive && effectiveFilter == LibraryFilter.PLAYLISTS) {
+                            item(key = "plus_new_folder", contentType = "plus_new_folder", span = { GridItemSpan(maxLineSpan) }) {
+                                com.metrolist.shared.plus.PlusNewFolderButton()
+                            }
                         }
                         if (!isLoading && error) {
                             item(key = "library_error", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {

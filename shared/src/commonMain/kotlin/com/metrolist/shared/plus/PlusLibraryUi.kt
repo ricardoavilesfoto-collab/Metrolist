@@ -179,6 +179,15 @@ fun PlusFolderHeader(
     }
 }
 
+/** Botón "Nueva carpeta" arriba de la pestaña Playlists. */
+@Composable
+fun PlusNewFolderButton() {
+    TextButton(onClick = { PlusLibraryDialogs.request.value = PlusLibraryDialog.NewFolder(null) }) {
+        Icon(MetrolistIcons.Outlined.LibraryAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(stringResource(Res.string.plus_new_folder), modifier = Modifier.padding(start = 8.dp))
+    }
+}
+
 /** Con una carpeta abierta, el botón atrás del sistema regresa a la Biblioteca. */
 @Composable
 fun PlusFolderBackHandler(

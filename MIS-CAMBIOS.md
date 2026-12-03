@@ -14,7 +14,7 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 2026-12-03 — Aleatorio Plus, Estadísticas Plus, "Para ti" y Biblioteca sin "Canciones"
 - Qué:
-  - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13).
+  - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13), y botón "Nueva carpeta" arriba de la pestaña Playlists.
   - **Aleatorio Plus**: botón ✨ junto a Reproducir/Aleatorio en playlists y listas automáticas (Me gusta,
     Descargadas…). Intercala una canción de la playlist con una recomendada de la radio de YouTube Music
     (`RDAMVM<id>`) de canciones de la misma playlist: bloques de 8, máximo 3 consultas por bloque, sin repetir ni
