@@ -11,6 +11,7 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.canEdit
 import com.metrolist.shared.playlist.LibraryDeletionTracker
+import com.metrolist.shared.plus.PlusPlaylistAddTimes
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
@@ -593,6 +594,7 @@ suspend fun addSongToStoredPlaylist(
                     ),
                 )
             }
+            PlusPlaylistAddTimes.record(database.dao().plusLatestPlaylistSongMapId(targetLocalId, song.id), song.id) // Metrolist Plus
             PlaylistChanges.notifyChanged(remoteId ?: targetLocalId)
         }
     }

@@ -186,6 +186,13 @@ interface PlaylistDao {
     @Query("SELECT COUNT(*) FROM playlist_song_map WHERE playlistId = :playlistId")
     suspend fun localPlaylistSongCount(playlistId: String): Int
 
+    // Metrolist Plus
+    @Query("SELECT MAX(id) FROM playlist_song_map WHERE playlistId = :playlistId AND songId = :songId")
+    suspend fun plusLatestPlaylistSongMapId(
+        playlistId: String,
+        songId: String,
+    ): Int?
+
     @Query(
         """
         SELECT playlist.id AS playlistId,

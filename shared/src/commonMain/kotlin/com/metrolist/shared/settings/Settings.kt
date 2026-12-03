@@ -675,6 +675,7 @@ class Settings(
     var plusPendingPlaylistUploadsJson by preference(PlusPendingPlaylistUploadsJsonKey, "") // Metrolist Plus
     var plusLibraryOrganization by preference(PlusLibraryOrganizationKey, "") // Metrolist Plus
     var plusRecentAddToPlaylist by preference(PlusRecentAddToPlaylistKey, "") // Metrolist Plus
+    var plusPlaylistAddTimes by preference("plusPlaylistAddTimes", "") // Metrolist Plus
     var desktopStoppedDownloadIdsJson by preference(DesktopStoppedDownloadIdsJsonKey, "")
     var androidLastStorageAudit by preference(AndroidLastStorageAuditKey, 0L)
     var androidStorageAuditLocation by preference(AndroidStorageAuditLocationKey, "")

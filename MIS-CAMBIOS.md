@@ -12,6 +12,23 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-03 — Canción recién agregada arriba en "Fecha añadida"
+
+- Qué: al agregar una canción a una playlist desde la app, se guarda la hora. Con el orden "Fecha añadida", esas
+  canciones van arriba con la flecha hacia arriba y abajo con la flecha hacia abajo, desde el primer momento y
+  también después de sincronizar con YouTube.
+- Por qué: YouTube no da fechas y siempre pega lo nuevo al final. Las playlists de Ricardo vienen del script de
+  Spotify en orden "más reciente primero", así que la canción nueva quedaba hasta abajo.
+- Archivo propio: `shared/.../plus/PlusPlaylistAddTimes.kt` (preferencia `plusPlaylistAddTimes`, guarda hasta
+  3000 marcas por id de fila `playlist_song_map` y por id de canción).
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `shared/.../model/PlaylistSongSorting.kt`: `sortedForPlaylist` aplica `withPlusRecentAdds` en `DATE_ADDED`
+    (solo playlists, no "Me gusta").
+  - `shared/.../playlist/PlaylistMutations.kt`: `addSongToStoredPlaylist` llama `PlusPlaylistAddTimes.record`.
+  - `shared/.../db/daos/PlaylistDao.kt`: consulta `plusLatestPlaylistSongMapId` (sin cambiar el esquema).
+  - `shared/.../settings/Settings.kt`: preferencia `plusPlaylistAddTimes`.
+- Notas: las canciones agregadas desde YouTube Music (fuera de la app) siguen el orden de YouTube.
+
 ## 2026-12-03 — Aleatorio Plus, Estadísticas Plus, "Para ti" y Biblioteca sin "Canciones"
 - Qué:
   - **Biblioteca sin la pestaña "Canciones"** (como en Plus 13), y "Nueva carpeta" en el menú del botón "Nueva playlist" (`LibraryScreen.kt`).
@@ -106,3 +123,4 @@ Formato de cada entrada (la más reciente arriba):
     `METROLIST_APPLICATION_ID` y `METROLIST_APP_NAME` (sin ellas queda igual que el original).
 - Notas para sincronizar: si el original cambia `cacheRemotePlaylist`/`refreshStoredPlaylist` o el modelo de
   playlists locales (`isLocal`, `browseId`), revisar `PlusPlaylistUpload.convertToRemote`.
+

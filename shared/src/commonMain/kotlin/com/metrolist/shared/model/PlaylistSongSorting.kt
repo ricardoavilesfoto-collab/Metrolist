@@ -1,5 +1,7 @@
 package com.metrolist.shared.model
 
+import com.metrolist.shared.plus.withPlusRecentAdds
+
 enum class PlaylistSongSort {
     DATE_ADDED,
     TITLE,
@@ -32,16 +34,16 @@ fun List<SongItem>.sortedForPlaylist(
 ): List<SongItem> {
     if (sort == PlaylistSongSort.ORIGINAL) return this
     if (sort == PlaylistSongSort.DATE_ADDED) {
-        if (dateAddedOrder == SortDirection.ASCENDING && all { it.playlistAddedOrder != null }) {
-            return if (direction ==
-                SortDirection.ASCENDING
-            ) {
-                sortedBy { it.playlistAddedOrder }
+        val ordered =
+            if (dateAddedOrder == SortDirection.ASCENDING && all { it.playlistAddedOrder != null }) {
+                if (direction == SortDirection.ASCENDING) sortedBy { it.playlistAddedOrder } else sortedByDescending { it.playlistAddedOrder }
+            } else if (direction == dateAddedOrder) {
+                this
             } else {
-                sortedByDescending { it.playlistAddedOrder }
+                asReversed()
             }
-        }
-        return if (direction == dateAddedOrder) this else asReversed()
+        // Metrolist Plus: solo playlists (las "Me gusta" usan DESCENDING y su propio orden de recencia).
+        return if (dateAddedOrder == SortDirection.ASCENDING) ordered.withPlusRecentAdds(direction) else ordered
     }
 
     return when (sort) {
