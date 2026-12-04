@@ -1848,7 +1848,7 @@ class MusicService :
                             player.latestQueuePlaybackRequestId == queueRequestId && player.currentSong.value?.id == videoId
                     },
                     connected = { PlaybackNetworkStateStore.current.connected },
-                    wantsPlayback = { ::player.isInitialized && player.wantsPlayback },
+                    wantsPlayback = { player.wantsPlayback },
                     positionMs = player::getRealtimePositionMs,
                     onReconnecting = { isReconnecting.value = it },
                     stateChanges = merge(player.wantsPlaybackState.map { Unit }, PlaybackNetworkStateStore.state.map { Unit }),
