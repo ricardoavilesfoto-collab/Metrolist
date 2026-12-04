@@ -12,6 +12,11 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-04 — Plus 14 actualizada a Metrolist 14.1.0
+
+- Se integró la etiqueta `v14.1.0` del original (merge sin conflictos). Ningún cambio de Plus se tuvo que tocar;
+  el original quitó `PlayerBottomButtons.kt`, que Plus no usa.
+
 ## 2026-12-04 — Reproductor con las piezas de Plus 13
 
 - Qué (reproductor moderno de la v14, sin cambiar su diseño):
