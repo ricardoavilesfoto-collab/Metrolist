@@ -78,6 +78,7 @@ import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.previewAspectRatio
 import com.metrolist.shared.model.previewThumbnailUrl
+import com.metrolist.shared.plus.rememberPlusNoRecommendActions
 import com.metrolist.shared.plus.rememberPlusUploadAction
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.HiddenHomeItems
@@ -215,6 +216,7 @@ fun songMediaMenuModel(
     deleteUploadAction: PlayerMenuAction? = null,
     showLibraryAction: Boolean = !isGuest,
 ): MediaMenuModel {
+    val plusNoRecommendActions = rememberPlusNoRecommendActions(song, onDismiss) // Metrolist Plus
     val unlikeLabel = stringResource(Res.string.unlike)
     val libraryAction =
         if (showLibraryAction && SongLibraryState.canToggle(song)) {
@@ -342,7 +344,7 @@ fun songMediaMenuModel(
                     )?.let(::add)
                     if (isPlayerMenu) detailsAction?.let(::add)
                 },
-            additional = listOfNotNull(detailsAction.takeUnless { isPlayerMenu }) + additionalActions,
+            additional = listOfNotNull(detailsAction.takeUnless { isPlayerMenu }) + additionalActions + plusNoRecommendActions,
         )
 
     return MediaMenuModel(

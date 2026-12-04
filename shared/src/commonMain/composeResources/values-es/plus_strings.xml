@@ -47,4 +47,6 @@
     <string name="plus_recommended">Recomendada</string>
     <string name="plus_ignore_other_apps_audio">Seguir sonando aunque otra app use el audio</string>
     <string name="plus_ignore_other_apps_audio_desc">Las otras apps (asistentes, avisos, lentes) ya no pausan la música. En llamadas sí se pausa y vuelve al colgar.</string>
+    <string name="plus_no_recommend_song">No recomendar esta canción</string>
+    <string name="plus_no_recommend_artist">No recomendar a %1$s</string>
 </resources>

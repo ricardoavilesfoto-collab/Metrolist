@@ -80,4 +80,11 @@
     <string name="plus_foryou_all_time_description">Your 50 most played songs ever</string>
     <string name="plus_foryou_year">Your %1$s</string>
     <string name="plus_foryou_year_description">Your 50 most played songs of %1$s</string>
+    <string name="plus_foryou_discover">Discover for you</string>
+    <string name="plus_foryou_discover_description">New songs close to what you play lately</string>
+    <string name="plus_foryou_week">Your week</string>
+    <string name="plus_foryou_week_description">What you played the most in the last 7 days</string>
+    <string name="plus_foryou_new">New from your artists</string>
+    <string name="plus_foryou_new_description">Latest releases from the artists you play the most</string>
+    <string name="plus_foryou_nothing_new">No new releases from your artists this year</string>
 </resources>

@@ -80,4 +80,11 @@
     <string name="plus_foryou_all_time_description">Tus 50 canciones más escuchadas de todos los tiempos</string>
     <string name="plus_foryou_year">Tu %1$s</string>
     <string name="plus_foryou_year_description">Tus 50 canciones más escuchadas de %1$s</string>
+    <string name="plus_foryou_discover">Descubre para ti</string>
+    <string name="plus_foryou_discover_description">Canciones nuevas parecidas a lo que escuchas últimamente</string>
+    <string name="plus_foryou_week">Lo más tuyo esta semana</string>
+    <string name="plus_foryou_week_description">Lo que más escuchaste en los últimos 7 días</string>
+    <string name="plus_foryou_new">Nuevo de tus artistas</string>
+    <string name="plus_foryou_new_description">Lanzamientos recientes de los artistas que más escuchas</string>
+    <string name="plus_foryou_nothing_new">Tus artistas no han sacado nada nuevo este año</string>
 </resources>

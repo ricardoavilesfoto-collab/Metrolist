@@ -12,6 +12,27 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-04 — Recomendaciones que aprenden de lo que escuchas y saltas
+
+- Qué:
+  - **PlusTaste** (`androidApp/.../plus/reco/PlusTaste.kt`): afinidad por artista con el historial de Plus (lo
+    del último mes pesa 3×, lo de 6 meses 1×, lo más viejo 0.2×), saltos por canción y por artista (registro
+    `plus_habitos.db`), "No recomendar" y lo recomendado en los últimos 14 días. Caché de 10 min.
+  - **Aleatorio Plus** (`plus/PlusShuffle.kt`): semillas por peso (lo que escuchas completo), fuera lo que
+    saltas (2+ saltos y más saltos que escuchas; artistas con 4+ saltos y ≥70 %), sin repetir lo recomendado
+    en 3 días, ordenadas por afinidad, sin dos seguidas del mismo artista y máximo 2 por artista.
+  - **"Para ti"** (`plus/stats/PlusForYou.kt`): ya aparece sin Spotify (con 40+ escuchas en Metrolist) y suma
+    "Descubre para ti", "Lo más tuyo esta semana" y "Nuevo de tus artistas" (`plus/reco/PlusDiscover.kt`).
+  - **"No recomendar esta canción" / "No recomendar a <artista>"** en el menú de canciones
+    (`shared/.../plus/PlusRecommendationBlocks.kt`, preferencia `plusNoRecommend`).
+- Por qué: Ricardo quiere recomendaciones que reflejen lo que escucha día a día, no solo sus "Me gusta".
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `shared/.../ui/menu/MediaMenuModel.kt`: `rememberPlusNoRecommendActions` en el menú de canción.
+  - `shared/.../settings/Settings.kt`: preferencia `plusNoRecommend`.
+- Archivos de Plus tocados: `PlusListenLog.kt` (`songStats`), `PlusHistoryStore.kt` (`artistWeights`,
+  `heardYtIds`, `playCount`), textos en `plus_stats_strings.xml` y `plus_strings.xml`.
+- Notas: el Inicio de YouTube sigue siendo de YouTube; esto solo afecta a Aleatorio Plus y "Para ti".
+
 ## 2026-12-04 — Otras apps ya no pausan la música
 
 - Qué: opción "Seguir sonando aunque otra app use el audio" (Ajustes → Reproducción, activada por defecto). Con

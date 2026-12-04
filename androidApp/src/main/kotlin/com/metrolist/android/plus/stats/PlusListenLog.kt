@@ -107,6 +107,15 @@ object PlusListenLog {
         return LogSummary(count, skipped, shuffled, outputs)
     }
 
+    /** Metrolist Plus (recomendaciones): por canción, escuchas completas y saltos desde [since]. */
+    fun songStats(context: Context, since: Long): Map<String, Pair<Int, Int>> =
+        db(context).rawQuery(
+            "SELECT song_id, SUM(skipped = 0), SUM(skipped) FROM listen WHERE ts_local >= ? GROUP BY song_id",
+            arrayOf(since.toString()),
+        ).use { cursor ->
+            buildMap { while (cursor.moveToNext()) put(cursor.getString(0), cursor.getInt(1) to cursor.getInt(2)) }
+        }
+
     fun firstRecord(context: Context): Long? =
         db(context).rawQuery("SELECT MIN(ts_local) FROM listen", null)
             .use { if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null }

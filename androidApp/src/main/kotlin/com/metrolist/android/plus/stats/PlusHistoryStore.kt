@@ -890,6 +890,26 @@ class PlusHistoryStore private constructor(private val context: Context) {
         changed
     }
 
+    // ---------------------------------------------------------------- Recomendaciones (Metrolist Plus)
+
+    /** Peso de cada artista (clave normalizada): lo del último mes vale más que lo de hace un año. */
+    fun artistWeights(now: Long): Map<String, Double> {
+        val month = now - 30 * DAY_MS
+        val halfYear = now - 180 * DAY_MS
+        val twoYears = now - 730 * DAY_MS
+        return rows(
+            "SELECT a.artist_key, SUM(CASE WHEN p.ts_local >= $month THEN 3.0 WHEN p.ts_local >= $halfYear THEN 1.0 ELSE 0.2 END) " +
+                "FROM play p JOIN track t ON t.id = p.track_id JOIN artist a ON a.id = t.artist_id " +
+                "WHERE p.ms >= $PLAY_MS AND p.ts_local >= $twoYears AND a.artist_key IS NOT NULL GROUP BY a.artist_key",
+        ) { it.getString(0) to it.getDouble(1) }.toMap()
+    }
+
+    /** Ids de YouTube de todo lo que ya se escuchó (para que "Descubre" solo traiga cosas nuevas). */
+    fun heardYtIds(): Set<String> =
+        rows("SELECT DISTINCT t.yt_id FROM play p JOIN track t ON t.id = p.track_id WHERE t.yt_id IS NOT NULL") { it.getString(0) }.toSet()
+
+    fun playCount(): Long = query("SELECT COUNT(*) FROM play WHERE ms >= $PLAY_MS") { if (it.moveToFirst()) it.getLong(0) else 0L }
+
     fun artistYtId(key: String): String? =
         db.rawQuery("SELECT yt_id FROM artist WHERE artist_key = ? AND yt_id IS NOT NULL LIMIT 1", arrayOf(key))
             .use { if (it.moveToFirst()) it.getString(0) else null }

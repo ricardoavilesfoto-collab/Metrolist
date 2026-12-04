@@ -1,6 +1,6 @@
 /**
  * Metrolist Plus — fila "Para ti" del Inicio: listas armadas con el historial completo
- * (Spotify + Metrolist). Solo aparece si se importó el historial de Spotify.
+ * (Spotify + Metrolist). Aparece con el historial de Spotify o con al menos 40 escuchas en Metrolist.
  */
 
 package com.metrolist.android.plus.stats
@@ -48,6 +48,7 @@ import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.metrolist.android.R as PlusR
 import com.metrolist.android.playback.LocalPlayerConnection
+import com.metrolist.android.plus.reco.PlusDiscover
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.toSongItem
@@ -73,8 +74,17 @@ import java.time.LocalDateTime
 /** How many unmatched songs to look up on YouTube before starting a list. */
 private const val MIN_READY = 15
 private const val LIST_SIZE = 50
+private const val MIN_HISTORY_PLAYS = 40L
 
-enum class ForYouKind { HOUR, REDISCOVER, RADIO, ALL_TIME, YEAR }
+private fun hasHistoryHint(context: Context) =
+    context.getSharedPreferences("plus_stats", Context.MODE_PRIVATE).getBoolean("has_history", false)
+
+private fun rememberHistoryHint(context: Context, value: Boolean) {
+    val prefs = context.getSharedPreferences("plus_stats", Context.MODE_PRIVATE)
+    if (prefs.getBoolean("has_history", false) != value) prefs.edit().putBoolean("has_history", value).apply()
+}
+
+enum class ForYouKind { HOUR, DISCOVER, WEEK, NEW_RELEASES, REDISCOVER, RADIO, ALL_TIME, YEAR }
 
 data class ForYouCard(
     val kind: ForYouKind,
@@ -82,6 +92,7 @@ data class ForYouCard(
     val weekend: Boolean = false,
     val artist: String? = null,
     val tracks: List<PickTrack>,
+    val artistIds: List<String> = emptyList(), // NEW_RELEASES: canales de YouTube de los artistas
 ) {
     val thumbs: List<String> get() = tracks.mapNotNull { it.thumb?.takeIf(String::isNotEmpty) }.distinct().take(4)
 }
@@ -93,7 +104,7 @@ class PlusForYouViewModel(
     private val store by lazy { PlusHistoryStore.get(context) }
 
     /** Starts from a remembered flag so Home can reserve the row's space without opening the database. */
-    private val _visible = MutableStateFlow(PlusHistoryStore.hasSpotifyHint(context))
+    private val _visible = MutableStateFlow(PlusHistoryStore.hasSpotifyHint(context) || hasHistoryHint(context))
     val visible: StateFlow<Boolean> = _visible.asStateFlow()
 
     private val _cards = MutableStateFlow<List<ForYouCard>>(emptyList())
@@ -103,10 +114,17 @@ class PlusForYouViewModel(
 
     init {
         viewModelScope.launch {
-            val has = withContext(Dispatchers.IO) { runCatching { store.hasSpotify() }.getOrDefault(false) }
-            store.rememberHasSpotify(has)
-            _visible.value = has
-            if (has) refresh()
+            // Metrolist Plus: también sin Spotify, en cuanto haya suficiente historial de Metrolist.
+            val (spotify, enough) =
+                withContext(Dispatchers.IO) {
+                    runCatching { store.syncMetrolist(database) }.onFailure { Timber.w(it, "Para ti: sync failed") }
+                    val spotify = runCatching { store.hasSpotify() }.getOrDefault(false)
+                    spotify to (spotify || runCatching { store.playCount() >= MIN_HISTORY_PLAYS }.getOrDefault(false))
+                }
+            store.rememberHasSpotify(spotify)
+            rememberHistoryHint(context, enough)
+            _visible.value = enough
+            if (enough) refresh()
         }
     }
 
@@ -137,6 +155,26 @@ class PlusForYouViewModel(
         store.forHour(now.hour, weekend, today.minusYears(3).atStartOfDay().toStoredMillis(), 80)
             .takeIf { it.size >= 10 }
             ?.let { add(ForYouCard(ForYouKind.HOUR, weekend = weekend, tracks = it.shuffled().take(LIST_SIZE))) }
+
+        // Metrolist Plus: "Descubre para ti", "Lo más tuyo esta semana" y "Nuevo de tus artistas".
+        val month = HistoryFilter(today.minusDays(30).atStartOfDay().toStoredMillis(), Long.MAX_VALUE, null)
+        store.topPicks(month, 30).filter { it.ytId != null }.takeIf { it.size >= 3 }
+            ?.let { add(ForYouCard(ForYouKind.DISCOVER, tracks = it.shuffled().take(6))) }
+
+        val week = HistoryFilter(today.minusDays(7).atStartOfDay().toStoredMillis(), Long.MAX_VALUE, null)
+        store.topPicks(week, LIST_SIZE).takeIf { it.size >= 8 }
+            ?.let { add(ForYouCard(ForYouKind.WEEK, tracks = it)) }
+
+        val quarter = HistoryFilter(today.minusDays(90).atStartOfDay().toStoredMillis(), Long.MAX_VALUE, null)
+        store.topArtists(quarter, 12).filter { it.ytId != null }.take(8).takeIf { it.size >= 2 }?.let { artists ->
+            add(
+                ForYouCard(
+                    ForYouKind.NEW_RELEASES,
+                    tracks = artists.map { PickTrack(0, it.title, it.title, null, it.thumb) },
+                    artistIds = artists.mapNotNull { it.ytId },
+                ),
+            )
+        }
 
         val recent = HistoryFilter(today.minusDays(90).atStartOfDay().toStoredMillis(), Long.MAX_VALUE, null)
         (store.radioSeed(recent) ?: store.radioSeed(all))?.let { (artist, track) ->
@@ -170,6 +208,29 @@ class PlusForYouViewModel(
     fun play(context: Context, playerConnection: PlayerConnection?, card: ForYouCard, title: String) {
         if (playerConnection == null) return
         viewModelScope.launch {
+            if (card.kind == ForYouKind.DISCOVER || card.kind == ForYouKind.NEW_RELEASES) {
+                Toast.makeText(context, PlusR.string.plus_foryou_preparing, Toast.LENGTH_SHORT).show()
+                val items =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            if (card.kind == ForYouKind.DISCOVER) {
+                                PlusDiscover.discover(context, database, card.tracks.mapNotNull { it.ytId })
+                            } else {
+                                PlusDiscover.newReleases(context, database, card.artistIds)
+                            }
+                        }.onFailure { Timber.e(it, "Para ti: could not build ${card.kind}") }.getOrDefault(emptyList())
+                    }
+                if (items.isEmpty()) {
+                    Toast.makeText(
+                        context,
+                        if (card.kind == ForYouKind.NEW_RELEASES) PlusR.string.plus_foryou_nothing_new else PlusR.string.plus_stats_not_found,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    return@launch
+                }
+                playerConnection.playQueue(items, 0, title, finite = true)
+                return@launch
+            }
             if (card.kind == ForYouKind.RADIO) {
                 val seed = card.tracks.first()
                 val resolved = resolve(seed) ?: run {
@@ -280,6 +341,9 @@ fun PlusForYouRow() {
 @Composable
 private fun cardTitle(card: ForYouCard): String = when (card.kind) {
     ForYouKind.HOUR -> stringResource(PlusR.string.plus_foryou_hour)
+    ForYouKind.DISCOVER -> stringResource(PlusR.string.plus_foryou_discover)
+    ForYouKind.WEEK -> stringResource(PlusR.string.plus_foryou_week)
+    ForYouKind.NEW_RELEASES -> stringResource(PlusR.string.plus_foryou_new)
     ForYouKind.REDISCOVER -> stringResource(PlusR.string.plus_foryou_rediscover)
     ForYouKind.RADIO -> stringResource(PlusR.string.plus_foryou_radio, card.artist.orEmpty())
     ForYouKind.ALL_TIME -> stringResource(PlusR.string.plus_foryou_all_time)
@@ -292,6 +356,9 @@ private fun cardSubtitle(card: ForYouCard): String = when (card.kind) {
         if (card.weekend) PlusR.string.plus_foryou_hour_weekend else PlusR.string.plus_foryou_hour_weekday,
     )
     ForYouKind.REDISCOVER -> stringResource(PlusR.string.plus_foryou_rediscover_description)
+    ForYouKind.DISCOVER -> stringResource(PlusR.string.plus_foryou_discover_description)
+    ForYouKind.WEEK -> stringResource(PlusR.string.plus_foryou_week_description)
+    ForYouKind.NEW_RELEASES -> stringResource(PlusR.string.plus_foryou_new_description)
     ForYouKind.RADIO -> stringResource(PlusR.string.plus_foryou_radio_description)
     ForYouKind.ALL_TIME -> stringResource(PlusR.string.plus_foryou_all_time_description)
     ForYouKind.YEAR -> stringResource(PlusR.string.plus_foryou_year_description, card.year.toString())
