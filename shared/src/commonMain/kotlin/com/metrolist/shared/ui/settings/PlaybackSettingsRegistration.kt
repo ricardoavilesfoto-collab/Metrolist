@@ -402,6 +402,15 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                         checked = settings.resumeOnBluetoothConnect,
                     ) { settings.resumeOnBluetoothConnect = it }
                 }
+                if (host.platform == SettingsPlatform.ANDROID) {
+                    // Metrolist Plus
+                    switch(
+                        id = "plusIgnoreOtherAppsAudio",
+                        title = stringResource(Res.string.plus_ignore_other_apps_audio),
+                        description = stringResource(Res.string.plus_ignore_other_apps_audio_desc),
+                        checked = settings.plusIgnoreOtherAppsAudio,
+                    ) { settings.plusIgnoreOtherAppsAudio = it }
+                }
                 switch(
                     id = "pauseOnMute",
                     title = stringResource(Res.string.pause_music_when_media_is_muted),

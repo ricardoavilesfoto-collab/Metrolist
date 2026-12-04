@@ -676,6 +676,7 @@ class Settings(
     var plusLibraryOrganization by preference(PlusLibraryOrganizationKey, "") // Metrolist Plus
     var plusRecentAddToPlaylist by preference(PlusRecentAddToPlaylistKey, "") // Metrolist Plus
     var plusPlaylistAddTimes by preference("plusPlaylistAddTimes", "") // Metrolist Plus
+    var plusIgnoreOtherAppsAudio by preference("plusIgnoreOtherAppsAudio", true) // Metrolist Plus
     var desktopStoppedDownloadIdsJson by preference(DesktopStoppedDownloadIdsJsonKey, "")
     var androidLastStorageAudit by preference(AndroidLastStorageAuditKey, 0L)
     var androidStorageAuditLocation by preference(AndroidStorageAuditLocationKey, "")

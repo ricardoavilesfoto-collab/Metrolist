@@ -307,6 +307,7 @@ internal enum class AndroidPlaybackPlayerRole(
 // when the focus request fails, so skip its focus handling only when the configured op mode itself is denied
 // (using the raw check so MODE_FOREGROUND is not misread as MODE_IGNORED during background startup).
 internal fun appMayTakeAudioFocus(context: Context): Boolean =
+    !com.metrolist.android.plus.PlusAudioFocus.ignoreOtherApps && // Metrolist Plus
     runCatching {
         val appOps = context.getSystemService(AppOpsManager::class.java) ?: return true
         val mode =

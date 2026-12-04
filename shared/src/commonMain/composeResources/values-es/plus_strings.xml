@@ -45,4 +45,6 @@
     <string name="plus_shuffle_plus">Aleatorio Plus</string>
     <string name="plus_shuffle_plus_preparing">Mezclando tu playlist con recomendaciones…</string>
     <string name="plus_recommended">Recomendada</string>
+    <string name="plus_ignore_other_apps_audio">Seguir sonando aunque otra app use el audio</string>
+    <string name="plus_ignore_other_apps_audio_desc">Las otras apps (asistentes, avisos, lentes) ya no pausan la música. En llamadas sí se pausa y vuelve al colgar.</string>
 </resources>

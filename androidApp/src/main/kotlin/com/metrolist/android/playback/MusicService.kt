@@ -545,6 +545,7 @@ class MusicService :
     }
 
     private val pauseOnMute = PauseOnMuteController()
+    private var plusCallPauseRelease: (() -> Unit)? = null // Metrolist Plus
     private val volumeMuteObserver =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(
@@ -951,6 +952,15 @@ class MusicService :
 
     private fun registerVolumeMuteObserver() {
         audioManager = getSystemService(AudioManager::class.java)
+        // Metrolist Plus: sin enfoque de audio, pausar en llamadas y reanudar al colgar.
+        plusCallPauseRelease =
+            com.metrolist.android.plus.PlusAudioFocus.registerCallPause(
+                this,
+                audioManager,
+                wantsPlayback = { ::player.isInitialized && player.wantsPlayback },
+                pause = { player.pause() },
+                resume = { player.resume() },
+            )
         contentResolver.registerContentObserver(
             AndroidSettings.System.CONTENT_URI,
             true,
@@ -1838,7 +1848,7 @@ class MusicService :
                             player.latestQueuePlaybackRequestId == queueRequestId && player.currentSong.value?.id == videoId
                     },
                     connected = { PlaybackNetworkStateStore.current.connected },
-                    wantsPlayback = { player.wantsPlayback },
+                    wantsPlayback = { ::player.isInitialized && player.wantsPlayback },
                     positionMs = player::getRealtimePositionMs,
                     onReconnecting = { isReconnecting.value = it },
                     stateChanges = merge(player.wantsPlaybackState.map { Unit }, PlaybackNetworkStateStore.state.map { Unit }),
@@ -3403,6 +3413,7 @@ class MusicService :
         isDestroying = true
         isRunning = false
         if (::audioManager.isInitialized) audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
+        plusCallPauseRelease?.invoke() // Metrolist Plus
         if (!::player.isInitialized) {
             podcastWriterScope.cancel()
             serviceScope.cancel()

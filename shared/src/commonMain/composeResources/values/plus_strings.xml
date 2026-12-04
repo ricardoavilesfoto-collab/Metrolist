@@ -44,4 +44,6 @@
     <string name="plus_shuffle_plus">Shuffle Plus</string>
     <string name="plus_shuffle_plus_preparing">Mixing your playlist with recommendations…</string>
     <string name="plus_recommended">Recommended</string>
+    <string name="plus_ignore_other_apps_audio">Keep playing when other apps use audio</string>
+    <string name="plus_ignore_other_apps_audio_desc">Other apps no longer pause the music. It still pauses during calls and resumes after.</string>
 </resources>

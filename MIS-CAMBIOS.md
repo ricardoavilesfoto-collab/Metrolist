@@ -12,6 +12,22 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-04 — Otras apps ya no pausan la música
+
+- Qué: opción "Seguir sonando aunque otra app use el audio" (Ajustes → Reproducción, activada por defecto). Con
+  ella el reproductor no pide el enfoque de audio de Android; para no sonar encima de una llamada, se pausa al
+  entrar en llamada y se reanuda al colgar.
+- Por qué: el registro de Ricardo mostró `playbackSuppressionReason=1` (pérdida temporal del enfoque de audio)
+  repitiéndose cada segundo con los lentes Bluetooth (A2DP): otra app pedía el audio y la canción se quedaba
+  pausada aunque la app creía que seguía sonando.
+- Archivo propio: `androidApp/.../plus/PlusAudioFocus.kt`.
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `androidApp/.../playback/ExoPlaybackPlayer.kt`: `appMayTakeAudioFocus` devuelve false con la opción.
+  - `androidApp/.../playback/MusicService.kt`: registra y quita el aviso de llamadas.
+  - `shared/.../settings/Settings.kt`: preferencia `plusIgnoreOtherAppsAudio`.
+  - `shared/.../ui/settings/PlaybackSettingsRegistration.kt`: interruptor; textos en `plus_strings.xml`.
+- Notas: el cambio de la opción se aplica desde la siguiente canción.
+
 ## 2026-12-04 — Plus 14 actualizada a Metrolist 14.1.0
 
 - Se integró la etiqueta `v14.1.0` del original (merge sin conflictos). Ningún cambio de Plus se tuvo que tocar;
