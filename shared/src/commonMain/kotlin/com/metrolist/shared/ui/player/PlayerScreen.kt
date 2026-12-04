@@ -202,7 +202,9 @@ import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
+import com.metrolist.shared.plus.PlusAddToPlaylistButton
 import com.metrolist.shared.plus.PlusPlayerSlots
+import com.metrolist.shared.plus.PlusRecommendedLabel
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
@@ -801,6 +803,7 @@ fun PlayerScreen(
     onNavigateToListenTogether: () -> Unit = {},
     onNavigateToIntegrations: () -> Unit = {},
     onPlayingFromClick: ((String) -> Unit)? = null, // Metrolist Plus
+    onPlusAddToPlaylist: (() -> Unit)? = null, // Metrolist Plus
     modifier: Modifier = Modifier,
     requestPlayPauseFocus: Boolean = false,
     onPlayPauseFocusRequested: () -> Unit = {},
@@ -989,6 +992,13 @@ fun PlayerScreen(
             )
 
     val playerType = Settings.shared.playerType
+    // Metrolist Plus: encabezado "Reproduciendo ahora · playlist" también en el reproductor moderno.
+    val plusShowPlayingFrom = playerType != PlayerType.CLASSIC && !uiState.queueTitle.isNullOrBlank()
+    val plusRecommendedSongId =
+        uiState.queueItems
+            .getOrNull(uiState.currentQueueIndex)
+            ?.takeIf { it.isPlusRecommended }
+            ?.id
     // Opt-in layout that moves the top bar actions into the bottom controls.
     val playerActionsAtBottom = Settings.shared.playerActionsAtBottom && playerType != PlayerType.CLASSIC
     val usesFullscreenThumbnail = playerThumbnailStyle == PlayerThumbnailStyle.FULLSCREEN
@@ -1866,7 +1876,7 @@ fun PlayerScreen(
                                                         )
                                                     }
 
-                                                    if (showVideoButton && playerType != PlayerType.CLASSIC) {
+                                                    if (showVideoButton && playerType != PlayerType.CLASSIC && !plusShowPlayingFrom) {
                                                         ButtonGroup(
                                                             overflowIndicator = { menuState ->
                                                                 ButtonGroupDefaults.OverflowIndicator(menuState)
@@ -2042,10 +2052,13 @@ fun PlayerScreen(
                                                         }
                                                     }
 
-                                                    if (!showVideoButton && playerType == PlayerType.CLASSIC) {
+                                                    if ((!showVideoButton && playerType == PlayerType.CLASSIC) || plusShowPlayingFrom) {
                                                         Column(
                                                             horizontalAlignment = Alignment.CenterHorizontally,
-                                                            modifier = Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
+                                                            modifier =
+                                                                Modifier.align(Alignment.Center).padding(
+                                                                    horizontal = if (plusShowPlayingFrom && showVideoButton) 88.dp else 52.dp,
+                                                                ),
                                                         ) {
                                                             Text(
                                                                 text = stringResource(Res.string.now_playing),
@@ -2105,6 +2118,44 @@ fun PlayerScreen(
                                                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                                                         verticalAlignment = Alignment.CenterVertically,
                                                     ) {
+                                                        // Metrolist Plus: con el encabezado de la playlist, Canción/Video pasa a este botón.
+                                                        if (plusShowPlayingFrom && showVideoButton) {
+                                                            FilledIconButton(
+                                                                onClick = {
+                                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                                    playerConnection?.setVideoMode(!isVideoModeActive)
+                                                                },
+                                                                enabled = !isVideoModeResolving,
+                                                                shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                                                                colors =
+                                                                    IconButtonDefaults.filledIconButtonColors(
+                                                                        containerColor =
+                                                                            if (isVideoModeActive) {
+                                                                                MaterialTheme.colorScheme.primary
+                                                                            } else {
+                                                                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                                                            },
+                                                                        contentColor =
+                                                                            if (isVideoModeActive) {
+                                                                                MaterialTheme.colorScheme.onPrimary
+                                                                            } else {
+                                                                                MaterialTheme.colorScheme.onSurfaceVariant
+                                                                            },
+                                                                    ),
+                                                                modifier = Modifier.size(36.dp).playerControlBlend(),
+                                                            ) {
+                                                                Icon(
+                                                                    imageVector =
+                                                                        if (isVideoModeActive) {
+                                                                            MetrolistIcons.Filled.SmartDisplay
+                                                                        } else {
+                                                                            MetrolistIcons.Outlined.SmartDisplay
+                                                                        },
+                                                                    contentDescription = stringResource(Res.string.video),
+                                                                    modifier = Modifier.size(20.dp),
+                                                                )
+                                                            }
+                                                        }
                                                         if (!isTv && !isListenTogetherGuest && platform.supportsCasting &&
                                                             Settings.shared.isPlayerCastButtonVisible
                                                         ) {
@@ -2490,6 +2541,10 @@ fun PlayerScreen(
                                                 Column(
                                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                                 ) {
+                                                    // Metrolist Plus: las que intercaló "Aleatorio Plus" llevan la etiqueta verde.
+                                                    if (displayedSong != null && displayedSong.id == plusRecommendedSongId) {
+                                                        PlusRecommendedLabel()
+                                                    }
                                                     Text(
                                                         text = displayedSong?.title ?: stringResource(Res.string.unknown),
                                                         style =
@@ -2607,6 +2662,17 @@ fun PlayerScreen(
                                                 onButtonColor = vintageOnButtonColor(metadataColor),
                                             )
                                         } else {
+                                            Row(
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                            ) {
+                                            // Metrolist Plus: agregar a playlist directo desde el reproductor.
+                                            if (onPlusAddToPlaylist != null && !uiState.isLyricsVisible && displaysPlayingSong) {
+                                                PlusAddToPlaylistButton(onClick = {
+                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                    onPlusAddToPlaylist()
+                                                })
+                                            }
                                             PlayerActionRow(
                                                 isLyricsVisible = uiState.isLyricsVisible,
                                                 isLyricsExpanded = uiState.isLyricsExpanded,
@@ -2636,6 +2702,7 @@ fun PlayerScreen(
                                                     copyDisplayedSongLink(onCopied)
                                                 },
                                             )
+                                            }
                                         }
                                     }
                                 }

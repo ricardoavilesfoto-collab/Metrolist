@@ -2003,6 +2003,8 @@ fun MetrolistApp(
                                     playerBottomSheetState.collapseSoft()
                                     navigator.navigate(Screen.Integrations)
                                 },
+                                // Metrolist Plus: botón "Agregar a playlist" junto a Me gusta / Compartir.
+                                onPlusAddToPlaylist = { currentSong?.let { addToPlaylist(listOf(it)) } },
                                 // Metrolist Plus: "Reproduciendo desde…" abre la playlist o el álbum.
                                 onPlayingFromClick = { title ->
                                     coroutineScope.launch {

@@ -12,6 +12,23 @@ Formato de cada entrada (la más reciente arriba):
 
 ---
 
+## 2026-12-04 — Reproductor con las piezas de Plus 13
+
+- Qué (reproductor moderno de la v14, sin cambiar su diseño):
+  - Arriba, "Reproduciendo ahora" y el nombre de la playlist; al tocarlo abre la playlist (antes solo en el
+    reproductor clásico). Si el botón Canción/Video está activo, pasa a un ícono a la derecha, junto a Transmitir.
+  - Etiqueta verde "✦ Recomendada" sobre el título en las canciones que intercaló "Aleatorio Plus".
+  - Botón "Agregar a playlist" junto a Me gusta / Compartir (abre el selector de playlists de Plus).
+  - El título sigue abriendo el álbum y el artista su página; la línea del Bluetooth ya estaba.
+- Por qué: Ricardo usa el reproductor de Plus 13 para ir a la playlist, ver qué es recomendado y guardar rápido.
+- Archivo propio: `shared/.../plus/PlusPlayerUi.kt` (`PlusRecommendedLabel`, `PlusAddToPlaylistButton`).
+- Archivos del original modificados (marcados `// Metrolist Plus`):
+  - `shared/.../ui/player/PlayerScreen.kt`: parámetro `onPlusAddToPlaylist`, `plusShowPlayingFrom`,
+    `plusRecommendedSongId`, encabezado, ícono de video, etiqueta y botón.
+  - `shared/.../viewmodels/PlayerViewModel.kt`: `QueueItemUiModel.isPlusRecommended`.
+  - `androidApp/.../ui/MetrolistApp.kt`: pasa `onPlusAddToPlaylist` con `addToPlaylist`.
+- Notas: con "acciones del reproductor abajo" activado el encabezado no se muestra (igual que el original).
+
 ## 2026-12-03 — Canción recién agregada arriba en "Fecha añadida"
 
 - Qué: al agregar una canción a una playlist desde la app, se guarda la hora. Con el orden "Fecha añadida", esas
